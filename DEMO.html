@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.37 — Personal Budget</title>
+<title>UAF 1.1.38 — Personal Budget</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -352,6 +352,61 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
 #scenarioCreateModal .field,#backupPasswordModal .field{margin-bottom:14px}
 #backupPasswordModal .backup-error{color:var(--red);font-size:13px;line-height:1.4;margin:8px 0}
 @media(max-width:360px){#scenarioComparisonCard th,#scenarioComparisonCard td{font-size:11px;padding:9px 2px}#scenarioComparisonCard thead th{font-size:10px}}
+
+/* Financial snapshots, annual history and year-over-year change */
+#multiYearGrowthCard,#yoyGrowthCard{--growth-positive:#5de0b0;--growth-negative:#ff8d9b;--growth-line:#34d399;--growth-grid:#ffffff24}
+.light-theme #multiYearGrowthCard,.light-theme #yoyGrowthCard{--growth-positive:#087658;--growth-negative:#b42343;--growth-line:#059669;--growth-grid:#1c526b25}
+#multiYearGrowthCard [hidden],#yoyGrowthCard [hidden],#financialSnapshotsCard [hidden],#financialSnapshotModal [hidden]{display:none!important}
+#multiYearGrowthCard .growth-label,#yoyGrowthCard .growth-label{color:var(--muted);font-size:12px;line-height:1.4}
+#multiYearGrowthCard .growth-total{color:var(--growth-positive);font-size:clamp(25px,8vw,34px);font-weight:800;letter-spacing:-.8px;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#multiYearGrowthCard .growth-overview{margin:15px 0 6px}
+#multiYearGrowthCard .growth-change{font-weight:700;font-size:13px;margin-top:9px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#multiYearGrowthCard .growth-chart{display:block;width:100%;height:auto;overflow:visible;margin-top:14px;color:var(--muted)}
+#multiYearGrowthCard .growth-chart text{fill:currentColor;font-size:14px;font-family:inherit}
+#multiYearGrowthCard .growth-chart .gridline{stroke:var(--growth-grid);stroke-width:1;vector-effect:non-scaling-stroke}
+#multiYearGrowthCard .growth-chart .history-line{fill:none;stroke:var(--growth-line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#multiYearGrowthCard .growth-chart .history-point{fill:var(--growth-line);stroke:var(--petrol);stroke-width:1.5;vector-effect:non-scaling-stroke}
+#multiYearGrowthCard .growth-note,#yoyGrowthCard .growth-note{font-size:12px;color:var(--muted);line-height:1.45;margin:12px 0 0}
+#yoyGrowthCard .growth-year-field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+#yoyGrowthCard .growth-year-field label{font-size:13px;color:var(--muted);font-weight:650}
+#yoyGrowthCard .growth-year-field select{min-height:44px;max-width:50%;padding:7px 10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:16px}
+#yoyGrowthCard .growth-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+#yoyGrowthCard .growth-metrics strong{display:block;font-size:clamp(19px,5.5vw,26px);font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-top:6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#multiYearGrowthCard .growth-positive,#yoyGrowthCard .growth-positive{color:var(--growth-positive)}
+#multiYearGrowthCard .growth-negative,#yoyGrowthCard .growth-negative{color:var(--growth-negative)}
+#multiYearGrowthCard .growth-neutral,#yoyGrowthCard .growth-neutral{color:var(--text)}
+#yoyGrowthCard .growth-bar-row{margin:12px 0}
+#yoyGrowthCard .growth-bar-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+#yoyGrowthCard .growth-bar-date{font-size:11px;color:var(--muted);margin:3px 0 6px}
+#yoyGrowthCard .growth-bar-track{height:9px;background:var(--growth-grid);border-radius:999px;overflow:hidden}
+#yoyGrowthCard .growth-bar-track span{display:block;height:100%;width:0;border-radius:999px;background:#78958c}
+#yoyGrowthCard .growth-bar-row:last-child .growth-bar-track span{background:var(--growth-line)}
+#yoyGrowthCard details{margin-top:15px;border-top:1px solid var(--growth-grid);padding-top:12px}
+#yoyGrowthCard details summary,#financialSnapshotsCard details summary{cursor:pointer;font-size:13px;font-weight:700;min-height:36px;line-height:1.5}
+#yoyGrowthCard .growth-compare-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:4px}
+#yoyGrowthCard .growth-compare-table th,#yoyGrowthCard .growth-compare-table td{font-size:11px;text-align:right;padding:9px 3px;border-bottom:1px solid var(--growth-grid);overflow-wrap:anywhere;vertical-align:middle}
+#yoyGrowthCard .growth-compare-table th:first-child{width:29%;text-align:left}
+#yoyGrowthCard .growth-compare-table thead th{color:var(--muted)}
+#yoyGrowthCard .growth-compare-table tbody tr:last-child>*{font-weight:800;border-bottom:0}
+#financialSnapshotsCard .snapshot-summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 3px}
+#financialSnapshotsCard .snapshot-summary strong{font-size:25px;font-weight:800;color:var(--green);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#financialSnapshotsCard .snapshot-summary span{font-size:12px;color:var(--muted);white-space:nowrap}
+#financialSnapshotsCard .snapshot-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}
+#financialSnapshotsCard .snapshot-actions button,#captureAccumulatedSnapshot{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:13px;font-weight:700;padding:9px 7px}
+#financialSnapshotsCard #addFinancialSnapshot{background:#087658;border-color:#087658;color:#fff}
+#captureAccumulatedSnapshot{width:100%;margin-top:12px}
+#snapshotCaptureStatus[hidden]{display:none!important}
+#financialSnapshotsCard .snapshot-record{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#financialSnapshotsCard .snapshot-record:last-child{border-bottom:0}
+#financialSnapshotsCard .snapshot-record>div{min-width:0;display:grid;gap:4px}
+#financialSnapshotsCard .snapshot-record small{color:var(--muted);font-size:12px}
+#financialSnapshotsCard .snapshot-record strong{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#financialSnapshotsCard .snapshot-record button{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:13px;font-weight:700;padding:8px 12px}
+#financialSnapshotModal .snapshot-preview-total{color:var(--green);font-size:27px;font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+#financialSnapshotModal .snapshot-preview-label{font-size:12px;color:var(--muted)}
+#financialSnapshotModal #snapshotDelete{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--red);font-weight:700;margin-top:10px}
+#financialSnapshotModal #snapshotFormError{color:var(--red);font-size:13px;margin:8px 0;line-height:1.4}
+@media(max-width:360px){#yoyGrowthCard .growth-compare-table th,#yoyGrowthCard .growth-compare-table td{font-size:10px;padding:9px 2px}}
 </style>
 </head>
 <body>
@@ -405,8 +460,38 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
       <div class="credit-total-label">Total credit limit</div><div id="creditCardsTotal" aria-live="polite">$0.00</div>
       <div id="creditCardStack"></div><button class="credit-add" id="creditCardAdd" type="button">+ Add credit card</button>
     </section>
-    <section class="card preview-card"><h2>Multi-Year Growth</h2><div class="preview-value">—</div><p class="preview-note">Historical annual data not configured.</p></section>
-    <section class="card preview-card"><h2>YOY Growth Delta</h2><div class="preview-value">—</div><p class="preview-note">Prior-year comparison unavailable.</p></section>
+    <section class="card preview-card" id="multiYearGrowthCard" aria-labelledby="multiYearGrowthTitle">
+      <h2 id="multiYearGrowthTitle">Multi-Year Growth</h2>
+      <div id="multiYearEmpty" class="preview-value">—</div>
+      <p id="multiYearEmptyNote" class="preview-note">Add a financial snapshot to start tracking historical balances.</p>
+      <div id="multiYearContent" hidden>
+        <div class="growth-overview"><div class="growth-label">Latest accumulated balance</div><div class="growth-total" id="multiYearLatest"></div><div class="growth-label" id="multiYearDate"></div><div class="growth-change" id="multiYearChange"></div></div>
+        <svg id="multiYearChart" class="growth-chart" viewBox="0 0 330 180" role="img" aria-label="Accumulated balance by year"></svg>
+        <p class="growth-note" id="multiYearChartNote">Latest saved snapshot in each calendar year. Dashed lines indicate missing years.</p>
+      </div>
+    </section>
+    <section class="card preview-card" id="yoyGrowthCard" aria-labelledby="yoyGrowthTitle">
+      <h2 id="yoyGrowthTitle">YOY Growth Delta</h2>
+      <div id="yoyYearField" class="growth-year-field" hidden><label for="yoyYearSelect">Comparison year</label><select id="yoyYearSelect"></select></div>
+      <div id="yoyEmpty" class="preview-value">—</div><p class="preview-note" id="yoyEmptyNote">Add snapshots in two consecutive calendar years to compare growth.</p>
+      <div id="yoyGrowthContent" hidden>
+        <div class="growth-metrics"><div><div class="growth-label">Annual growth</div><strong id="yoyDollar"></strong></div><div><div class="growth-label">Growth rate</div><strong id="yoyRate"></strong></div></div>
+        <div id="yoyBars">
+          <div class="growth-bar-row"><div class="growth-bar-label"><span id="yoyPriorYear"></span><strong id="yoyPriorTotal"></strong></div><div class="growth-bar-date" id="yoyPriorDate"></div><div class="growth-bar-track"><span id="yoyPriorBar"></span></div></div>
+          <div class="growth-bar-row"><div class="growth-bar-label"><span id="yoyCurrentYear"></span><strong id="yoyCurrentTotal"></strong></div><div class="growth-bar-date" id="yoyCurrentDate"></div><div class="growth-bar-track"><span id="yoyCurrentBar"></span></div></div>
+        </div>
+        <p class="growth-note" id="yoyGrowthNote"></p>
+        <details><summary>Balance breakdown</summary><table class="growth-compare-table" aria-label="Year-over-year balance breakdown"><thead><tr><th scope="col">Account</th><th scope="col" id="yoyPriorHeader">Prior</th><th scope="col" id="yoyCurrentHeader">Current</th><th scope="col">Δ</th></tr></thead><tbody id="yoyBreakdownRows"></tbody></table></details>
+      </div>
+    </section>
+    <section class="card" id="financialSnapshotsCard" aria-labelledby="financialSnapshotsTitle">
+      <h2 id="financialSnapshotsTitle">Financial Snapshots</h2>
+      <div class="snapshot-summary"><strong id="snapshotLatestTotal" aria-live="polite">—</strong><span id="snapshotCount">0 snapshots</span></div>
+      <p class="preview-note" id="snapshotLatestDate">No recorded balances yet.</p>
+      <div class="snapshot-actions"><button type="button" id="addFinancialSnapshot">+ Add snapshot</button><button type="button" id="captureFinancialSnapshot">Capture balances</button></div>
+      <details id="snapshotHistory"><summary>Saved snapshots</summary><div id="snapshotList"></div></details>
+      <p class="subtle">Record actual accumulated balances. Snapshots are shared across budget versions and are not affected by later budget changes.</p>
+    </section>
   </section>
   <section class="view" id="budgetView">
 <section class="card balance-card budget-dashboard budget-blue"><h2 class="eyebrow">Budget Breakdown</h2><div class="stat-grid" id="budgetMoneyIn"></div><div class="allocation" id="budgetAllocation"></div></section>
@@ -426,7 +511,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
     <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="essentialBody">Money Out | Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total essential-total" id="budgetEssentialTotal">$0.00</div><div id="essentialBody" hidden><ul id="budgetMoneyOut" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="essential">+ Add Transaction Entry</button></div></section>
     <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="nonessentialBody">Money Out | Non-Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total nonessential-total" id="budgetNonessentialTotal">$0.00</div><div id="nonessentialBody" hidden><ul id="budgetNonEssentials" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="nonessential">+ Add Transaction Entry</button></div></section>
     <section class="card balance-card budget-dashboard budget-gray" id="contributionsCard"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="contributionsBody">Savings &amp; Retirement Contributions<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="contributions-summary" id="contributionsSummary">$0.00</div><div id="contributionsBody" hidden><div class="stat-grid" id="budgetSavings"></div><button type="button" class="save-btn" id="addContribution">Add Contribution</button><ul id="contributionList" style="list-style:none;padding:0"></ul><p class="subtle">Tap a contribution amount to edit it. 401K uses the Salary Statement Calculator. Other savings are included in the total.</p></div></section><section class="card retirement-card"><h2>Savings &amp; Retirement Balances</h2><div class="retirement-summary"><div><small>Savings</small><strong id="retirementSavings">$0.00</strong></div><div><small>Retirement</small><strong id="retirementPension">$0.00</strong></div></div><div class="retirement-grid"><button type="button" class="retirement-tile" data-retirement="savings-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings BPPR</span><strong id="retirement-savings-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-ath"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings BPPR ATH</span><strong id="retirement-savings-ath">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings PenFed</span><strong id="retirement-savings-penfed">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings Coopaca</span><strong id="retirement-savings-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="401k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-5M12 20V8M19 20V2"/></svg><span>401(k)</span><strong id="retirement-401k">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA BPPR</span><strong id="retirement-ira-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA Coopaca</span><strong id="retirement-ira-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="cds-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9M12 15C5 15 3 10 3 8c5 0 9 2 9 7ZM12 12c0-6 4-9 9-9 0 6-4 9-9 9ZM7 22h10"/></svg><span>CDs Penfed</span><strong id="retirement-cds-penfed">$0.00</strong></button></div></section>
-    <section class="card" id="accumulatedBalanceCard"><h2>Total accumulated balance</h2><div id="accumulatedBalanceTotal">$0.00</div><div class="allocation" id="balanceAllocation"></div><p class="subtle">Current savings and retirement balances · independent of budget time period.</p></section>
+    <section class="card" id="accumulatedBalanceCard"><h2>Total accumulated balance</h2><div id="accumulatedBalanceTotal">$0.00</div><div class="allocation" id="balanceAllocation"></div><p class="subtle">Current savings and retirement balances · independent of budget time period.</p><button id="captureAccumulatedSnapshot" type="button">Capture financial snapshot</button><p id="snapshotCaptureStatus" class="subtle" role="status" hidden></p></section>
     
     <section class="card preview-card rule-card"><h2>50/30/20 Rule</h2><div class="rule-ring-layout"><svg class="rule-rings" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="none" stroke="#42c9d7" opacity=".15" stroke-width="8"/><circle id="ruleRingE" cx="60" cy="60" r="51" fill="none" stroke="#42c9d7" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/><circle cx="60" cy="60" r="37" fill="none" stroke="#fa4165" opacity=".15" stroke-width="8"/><circle id="ruleRingN" cx="60" cy="60" r="37" fill="none" stroke="#fa4165" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/><circle cx="60" cy="60" r="23" fill="none" stroke="#206f70" opacity=".15" stroke-width="8"/><circle id="ruleRingS" cx="60" cy="60" r="23" fill="none" stroke="#206f70" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)" visibility="hidden"/></svg><div class="rule-legend"><div class="rule-legend-row"><span class="rule-dot" style="background:#42c9d7"></span><span class="rule-label">Essentials</span><strong id="ruleE">—</strong></div><div class="rule-legend-row"><span class="rule-dot" style="background:#fa4165"></span><span class="rule-label">Non-Essentials</span><strong id="ruleN">—</strong></div><div class="rule-legend-row"><span class="rule-dot" style="background:#206f70"></span><span class="rule-label">Savings</span><strong id="ruleS">—</strong></div></div></div><p class="subtle">Based on net pay plus employee and employer 401(k) contributions.</p></section>
     <section class="card"><h2><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="categoryBody">Category Breakdown<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="dashboard-subtotal" id="categorySubtotal">$0.00</div><div id="categoryBody" hidden><div id="categoryBars"></div></div></section>
@@ -476,7 +561,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.37</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.38</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
     <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
@@ -535,6 +620,21 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
     <div class="field" id="backupConfirmField"><label for="backupConfirmPassword">Confirm password</label><input id="backupConfirmPassword" type="password" maxlength="256" autocomplete="off"></div>
     <p class="backup-error" id="backupPasswordError" role="alert" hidden></p>
     <button class="save-btn" id="backupPasswordSubmit" type="submit">Continue</button>
+  </form>
+</div>
+<div class="modal-backdrop" id="financialSnapshotModal" role="dialog" aria-modal="true" aria-labelledby="snapshotModalTitle">
+  <form class="modal" id="financialSnapshotForm">
+    <div class="modal-head"><h2 id="snapshotModalTitle">Add financial snapshot</h2><button class="close" id="snapshotModalClose" type="button" aria-label="Close">×</button></div>
+    <div class="field"><label for="snapshotDate">Snapshot date</label><input id="snapshotDate" type="date" min="1900-01-01" required></div>
+    <p class="subtle" id="snapshotCaptureNote" hidden></p>
+    <div class="field"><label for="snapshotSavings">Savings accounts ($)</label><input id="snapshotSavings" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    <div class="field"><label for="snapshot401k">401(k) balance ($)</label><input id="snapshot401k" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    <div class="field"><label for="snapshotIRAs">IRAs ($)</label><input id="snapshotIRAs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    <div class="field"><label for="snapshotCDs">Certificates of Deposit ($)</label><input id="snapshotCDs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    <div class="snapshot-preview-label">Total accumulated balance</div><div id="snapshotFormTotal" class="snapshot-preview-total" aria-live="polite">$0.00</div>
+    <p id="snapshotFormError" role="alert" hidden></p>
+    <button type="submit" class="save-btn" id="snapshotSave">Save snapshot</button>
+    <button type="button" id="snapshotDelete" hidden>Delete snapshot</button>
   </form>
 </div>
 <script>
@@ -745,6 +845,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
   if(spendingMode==='allocation'){const rows=[['Essentials',groupTotal('essential')*factor,'#ff9b45'],['Non-Essentials',groupTotal('nonessential')*factor,'#ff5267']];paintComposition('donut','legend',rows);}
   renderDTI();
   renderCreditCards();
+  renderFinancialHistory();
   const filtered=arr.filter(t=>filter==='all'||t.type===filter).sort((a,b)=>b.date.localeCompare(a.date));
   $('txList').innerHTML=filtered.length?filtered.map(t=>`<div class="tx"><div class="tx-icon">${categories[t.category]?.icon||'📦'}</div><div class="tx-info" data-edit="${escapeHtml(t.id)}" role="button" tabindex="0" aria-label="Edit transaction"><div class="tx-title">${escapeHtml(t.title)}</div><div class="tx-date">${new Date(t.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · ${escapeHtml(t.category)}</div></div><div class="tx-right"><div class="tx-amount ${t.type}">${t.type==='income'?'+':'−'}${money(Number(t.amount))}${({week:'/Wk',biweekly:'/2 Wks',month:'/Mo',quarter:'/Qtr',year:'/Yr'})[t.frequency]||'/Mo'}</div><div class="tx-actions"><button type="button" data-edit="${escapeHtml(t.id)}">Edit</button><button data-delete="${escapeHtml(t.id)}" aria-label="Delete ${escapeHtml(t.title)}">Delete</button></div></div></div>`).join(''):'<div class="empty">No transactions for this period.</div>';
   $('categorySubtotal').textContent=money(homeExpenses);const ft=totals(filtered);$('transactionSubtotal').innerHTML=`${money((ft.income-ft.expenses)*factor)} <span class="subtotal-detail">(<span class="subtotal-income">${money(ft.income*factor)}</span> − <span class="subtotal-expense">${money(ft.expenses*factor)}</span>)</span>`; $('categoryBars').innerHTML=Object.keys(categoryTotals).map(n=>categoryRow(n,categoryTotals[n]*factor,homeExpenses,spendingColors[n],factor)).join('')||'<p class="subtle">Add expenses to see your category breakdown.</p>';
@@ -987,6 +1088,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
    if(!parsed.transactions.every(t=>t&&typeof t.id==='string'&&['income','expense'].includes(t.type)&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&typeof t.date==='string'&&typeof t.title==='string'&&typeof t.category==='string')||new Set(parsed.transactions.map(t=>t.id)).size!==parsed.transactions.length)throw new Error('The backup contains an invalid transaction.');
    if(!Number.isFinite(Number(parsed.settings.openingBalance)))throw new Error('The backup has invalid settings.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'creditCards')&&!validCreditCardList(parsed.settings.creditCards))throw new Error('The backup contains invalid credit cards.');
+   if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialSnapshots')&&!validFinancialSnapshotList(parsed.settings.financialSnapshots))throw new Error('The backup contains invalid financial snapshots.');
    if(parsed.settings.scenarios!==undefined&&(!Array.isArray(parsed.settings.scenarios)||!parsed.settings.scenarios.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string')||new Set(parsed.settings.scenarios.map(x=>x.id)).size!==parsed.settings.scenarios.length))throw new Error('The backup contains invalid budget versions.');
    if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the data currently stored in this browser?'))return;
    const previous={transactions,categories,settings};
@@ -995,7 +1097,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
    if(!Array.isArray(settings.scenarios)||!settings.scenarios.length)settings.scenarios=[defaultScenario()];
    if(!settings.scenarios.some(x=>x.id===settings.activeScenarioId))settings.activeScenarioId=settings.scenarios[0].id;
    try{await writeAll()}catch(e){transactions=previous.transactions;categories=previous.categories;settings=previous.settings;throw e}
-   comparisonAId='';comparisonBId='';resetLunch();fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
+   comparisonAId='';comparisonBId='';yoySelectedYear='';resetLunch();fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
   }finally{setBackupBusy(false)}
  }
  document.querySelectorAll('.type-switch button').forEach(b=>b.addEventListener('click',()=>setType(b.dataset.type)));
@@ -1024,7 +1126,7 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
  $('backupFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importBackup(file)}catch(err){alert('Backup import failed: '+err.message)}finally{e.target.value=''}});
  $('newCategoryColor').addEventListener('change',previewCategoryColor);
  $('addCategory').addEventListener('click',addCustomCategory);$('newCategory').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomCategory()}});
- $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories and credit cards? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
+ $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories, credit cards and financial snapshots? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
  window.addEventListener('beforeunload',()=>{if(db)db.close()});
 
  let retirementKind='savings-bppr',retirementEdit=null;
@@ -1121,6 +1223,128 @@ html.light-theme #budgetView #contributionsCard .budget-entry button{color:var(-
   if(await saveCreditCards(next)){editingCreditCard=card.id;closeCreditCard()}
  });
  $('creditCardDelete').addEventListener('click',async()=>{if(creditCardBusy||!editingCreditCard||!confirm('Delete this credit card?'))return;if(await saveCreditCards(creditCards().filter(c=>c.id!==editingCreditCard)))closeCreditCard()});
+
+ // Local financial snapshots: integer cents, independent of budget versions.
+ const snapshotFields=[['savings','snapshotSavings','Savings'],['k401','snapshot401k','401(k)'],['iras','snapshotIRAs','IRAs'],['cds','snapshotCDs','CDs']];
+ const snapshotMaxCents=99999999999;
+ let snapshotEditingId=null,snapshotBusy=false,snapshotReturnFocus=null,yoySelectedYear='',snapshotFeedbackTimer=null;
+ function validSnapshotDate(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'1900-01-01'||date>'9999-12-31')return false;const d=new Date(date+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date}
+ function validFinancialSnapshot(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&validSnapshotDate(x.date)&&snapshotFields.every(([key])=>Number.isSafeInteger(x[key])&&x[key]>=0&&x[key]<=snapshotMaxCents)}
+ function validFinancialSnapshotList(x){return Array.isArray(x)&&x.every(validFinancialSnapshot)&&new Set(x.map(r=>r.id)).size===x.length&&new Set(x.map(r=>r.date)).size===x.length}
+ function financialSnapshots(){return validFinancialSnapshotList(settings.financialSnapshots)?settings.financialSnapshots:[]}
+ function snapshotTotalCents(x){return snapshotFields.reduce((n,[key])=>n+x[key],0)}
+ function snapshotYear(x){return x.date.slice(0,4)}
+ function annualFinancialSnapshots(records){const map=new Map();for(const r of records){const y=snapshotYear(r),old=map.get(y);if(!old||r.date>old.date)map.set(y,r)}return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
+ function financialGrowth(prior,current){const a=snapshotTotalCents(prior),b=snapshotTotalCents(current);return {prior:a,current:b,delta:b-a,rate:a>0?(b-a)/a*100:null}}
+ function snapshotMoneyDelta(cents){return cents>0?'+'+money(cents/100):cents<0?'−'+money(-cents/100):money(0)}
+ function snapshotRate(rate){if(rate===null||!Number.isFinite(rate))return '—';const rounded=Math.round(Math.abs(rate)*10)/10;return (rounded===0?'':rate>0?'+':'−')+rounded.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
+ function snapshotDateLabel(date){return new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+ function growthClass(n){return n>0?'growth-positive':n<0?'growth-negative':'growth-neutral'}
+ function snapshotCompactMoney(n){const value=n>=1e9?[n/1e9,'B']:n>=1e6?[n/1e6,'M']:n>=1e3?[n/1e3,'k']:[n,''];return '$'+Number(value[0].toFixed(1))+value[1]}
+ function growthChartMarkup(annual){
+  if(!annual.length)return '';
+  const x0=60,x1=317,y0=12,y1=151,years=annual.map(r=>Number(snapshotYear(r))),values=annual.map(r=>snapshotTotalCents(r)/100),max=Math.max(...values),m=max>0?10**Math.floor(Math.log10(max)):100,loose=m*[1,2,5,10].find(k=>m*k>=max),cap=max===0?100:loose;
+  const span=years[years.length-1]-years[0],x=y=>span?x0+(y-years[0])/span*(x1-x0):(x0+x1)/2,y=v=>y1-(v/cap)*(y1-y0);
+  const ticks=[0,cap/2,cap].map(v=>'<line class="gridline" x1="'+x0+'" x2="'+x1+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(x0-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+snapshotCompactMoney(v)+'</text>').join('');
+  let lines='';for(let i=1;i<annual.length;i++)lines+='<path class="history-line" '+(years[i]-years[i-1]>1?'stroke-dasharray="5 4" ':'')+'d="M'+x(years[i-1])+' '+y(values[i-1])+' L'+x(years[i])+' '+y(values[i])+'"/>';
+  const points=annual.map((r,i)=>'<circle class="history-point" cx="'+x(years[i])+'" cy="'+y(values[i])+'" r="4"><title>'+escapeHtml(snapshotDateLabel(r.date)+' · '+money(values[i]))+'</title></circle>').join('');
+  const labels=[];let last=-Infinity;for(let i=0;i<years.length;i++){const px=x(years[i]);if(i===0||i===years.length-1||px-last>=48&&x(years[years.length-1])-px>=48){if(i===years.length-1&&labels.length>1&&px-last<43)labels.pop();labels.push([px,years[i]]);last=px}}
+  const axis=labels.map(([px,yr])=>'<text x="'+px+'" y="172" text-anchor="'+(px>=x1-2?'end':px<=x0+2?'start':'middle')+'">'+yr+'</text>').join('');
+  return '<title>Accumulated balance by calendar year</title><desc>'+escapeHtml(annual.map(r=>snapshotYear(r)+': '+money(snapshotTotalCents(r)/100)).join('; '))+'</desc>'+ticks+lines+points+axis;
+ }
+ function renderFinancialHistory(){
+  const records=financialSnapshots().slice().sort((a,b)=>b.date.localeCompare(a.date)),annual=annualFinancialSnapshots(records),latest=records[0],first=annual[0],last=annual[annual.length-1],has=records.length>0;
+  $('snapshotCount').textContent=records.length+' '+(records.length===1?'snapshot':'snapshots');
+  $('snapshotLatestTotal').textContent=has?money(snapshotTotalCents(latest)/100):'—';
+  $('snapshotLatestDate').textContent=has?'Last recorded: '+snapshotDateLabel(latest.date):'No recorded balances yet.';
+  $('snapshotList').innerHTML=has?records.map(r=>'<div class="snapshot-record"><div><small>'+escapeHtml(snapshotDateLabel(r.date))+'</small><strong>'+money(snapshotTotalCents(r)/100)+'</strong></div><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit snapshot '+escapeHtml(r.date)+'">Edit</button></div>').join(''):'<p class="subtle">No saved snapshots.</p>';
+  $('multiYearEmpty').hidden=has;$('multiYearEmptyNote').hidden=has;$('multiYearContent').hidden=!has;
+  if(has){
+   $('multiYearLatest').textContent=money(snapshotTotalCents(last)/100);
+   $('multiYearDate').textContent='Recorded '+snapshotDateLabel(last.date);
+   const change=$('multiYearChange');
+   if(annual.length>=2){const g=financialGrowth(first,last);change.className='growth-change '+growthClass(g.delta);change.textContent=snapshotRate(g.rate)+(g.rate===null?' (zero baseline)':'')+' · '+snapshotMoneyDelta(g.delta)+' since '+snapshotYear(first)}
+   else{change.className='growth-change growth-neutral';change.textContent='Add a snapshot in another year to measure multi-year growth.'}
+   $('multiYearChart').innerHTML=growthChartMarkup(annual);
+  }else{$('multiYearChart').replaceChildren();$('multiYearChange').textContent=''}
+  renderFinancialYOY(annual);
+ }
+ function renderFinancialYOY(annual=annualFinancialSnapshots(financialSnapshots())){
+  const years=annual.map(snapshotYear),picker=$('yoyYearSelect');
+  if(!years.includes(yoySelectedYear))yoySelectedYear=years[years.length-1]||'';
+  const opts=years.slice().reverse().map(year=>'<option value="'+year+'">'+year+'</option>').join('');
+  if(picker.innerHTML!==opts)picker.innerHTML=opts;
+  picker.value=yoySelectedYear;$('yoyYearField').hidden=!years.length;
+  const current=annual.find(r=>snapshotYear(r)===yoySelectedYear),priorYear=String(Number(yoySelectedYear)-1).padStart(4,'0'),prior=annual.find(r=>snapshotYear(r)===priorYear),ready=!!(current&&prior);
+  $('yoyGrowthContent').hidden=!ready;$('yoyEmpty').hidden=ready;$('yoyEmptyNote').hidden=ready;
+  if(!ready){$('yoyEmptyNote').textContent=current?'No snapshot for '+priorYear+'. Add a snapshot from that calendar year to compare with '+yoySelectedYear+'.':'Add snapshots in two consecutive calendar years to compare growth.';return}
+  const g=financialGrowth(prior,current),sign=growthClass(g.delta),max=Math.max(g.current,g.prior);
+  $('yoyDollar').textContent=snapshotMoneyDelta(g.delta);$('yoyDollar').className=sign;
+  $('yoyRate').textContent=snapshotRate(g.rate);$('yoyRate').className=g.rate===null?'growth-neutral':sign;
+  $('yoyPriorYear').textContent=priorYear;$('yoyCurrentYear').textContent=yoySelectedYear;$('yoyPriorHeader').textContent=priorYear;$('yoyCurrentHeader').textContent=yoySelectedYear;
+  $('yoyPriorTotal').textContent=money(g.prior/100);$('yoyCurrentTotal').textContent=money(g.current/100);
+  $('yoyPriorDate').textContent=snapshotDateLabel(prior.date);$('yoyCurrentDate').textContent=snapshotDateLabel(current.date);
+  $('yoyPriorBar').style.width=(max?g.prior/max*100:0)+'%';$('yoyCurrentBar').style.width=(max?g.current/max*100:0)+'%';
+  $('yoyGrowthNote').textContent='Latest recorded balance in each calendar year; not necessarily year-end.'+(g.rate===null?' Growth rate is unavailable because the prior balance is zero.':'');
+  const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+money(a/100)+'</td><td>'+money(b/100)+'</td><td class="'+growthClass(b-a)+'">'+snapshotMoneyDelta(b-a)+'</td></tr>';
+  $('yoyBreakdownRows').innerHTML=snapshotFields.map(([key,,label])=>row(label,prior[key],current[key])).join('')+row('Total',g.prior,g.current);
+ }
+ function currentSnapshotAmounts(){
+  const sums={savings:0,k401:0,iras:0,cds:0};
+  for(const a of retirementAccounts()){
+   const bucket=retirementBucket(a),key=['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(bucket)?'savings':bucket==='401k'?'k401':['ira-bppr','ira-coopaca'].includes(bucket)?'iras':bucket==='cds-penfed'?'cds':null;
+   if(!key)continue;const value=Number(a.balance);if(!Number.isFinite(value)||value<0)throw new Error('A saved account has an invalid balance. Correct it before capturing.');sums[key]+=Math.round(value*100);
+  }
+  if(Object.values(sums).some(n=>!Number.isSafeInteger(n)||n>snapshotMaxCents))throw new Error('A combined account balance exceeds the supported snapshot limit.');
+  return sums;
+ }
+ function financialSnapshotFormAmounts(){const out={};for(const [key,id] of snapshotFields){const raw=$(id).value.trim(),value=Number(raw);if(!raw||!Number.isFinite(value)||value<0||value>snapshotMaxCents/100)return null;out[key]=Math.round(value*100)}return out}
+ function updateSnapshotFormTotal(){const values=financialSnapshotFormAmounts();$('snapshotFormTotal').textContent=values?money(snapshotTotalCents(values)/100):'—'}
+ function snapshotError(message){$('snapshotFormError').textContent=message;$('snapshotFormError').hidden=!message}
+ function openFinancialSnapshot(id=null,capture=false,trigger=null){
+  if(!db||snapshotBusy)return;
+  const records=financialSnapshots(),today=iso(new Date());
+  let record=id?records.find(r=>r.id===id):null,amounts;
+  if(id&&!record)return;
+  if(capture){
+   const sameDay=records.find(r=>r.date===today);
+   if(sameDay){if(!confirm('A snapshot for today already exists. Load the current account balances into its editor? Nothing changes until you save.'))return;record=sameDay}
+   try{amounts=currentSnapshotAmounts()}catch(err){alert(err.message);return}
+  }
+  snapshotEditingId=record?record.id:null;snapshotReturnFocus=trigger||document.activeElement;
+  $('financialSnapshotForm').reset();$('snapshotModalTitle').textContent=record?'Edit financial snapshot':'Add financial snapshot';
+  $('snapshotDate').max=today;$('snapshotDate').value=record?record.date:today;
+  for(const [key,field] of snapshotFields)$(field).value=((capture?amounts[key]:record?record[key]:0)/100).toFixed(2);
+  $('snapshotCaptureNote').hidden=!capture;
+  if(capture){const source=settings.scenarios?.find(x=>x.id===settings.activeScenarioId)?.name||'Active budget';$('snapshotCaptureNote').textContent='Prefilled from '+source+'. Review these amounts and save only actual balances. '+(retirementAccounts().length?'The snapshot will remain independent of later changes.':'No saved accounts in this version; enter your actual balances.')}
+  $('snapshotDelete').hidden=!record;snapshotError('');updateSnapshotFormTotal();$('financialSnapshotModal').classList.add('show');$('snapshotModalClose').focus();
+ }
+ function closeFinancialSnapshot(){if(snapshotBusy)return;$('financialSnapshotModal').classList.remove('show');const fallback=$('addFinancialSnapshot'),focus=snapshotReturnFocus;snapshotEditingId=null;snapshotReturnFocus=null;if(focus&&focus.isConnected)focus.focus();else fallback.focus()}
+ async function saveFinancialSnapshotList(next){
+  if(!validFinancialSnapshotList(next))throw new Error('Invalid or duplicate snapshot.');
+  snapshotBusy=true;for(const id of ['snapshotSave','snapshotDelete','snapshotModalClose'])$(id).disabled=true;
+  try{await putRecord('settings',{key:'financialSnapshots',value:next});settings.financialSnapshots=next;renderFinancialHistory();return true}
+  catch(e){snapshotError('Could not save snapshots: '+e.message);return false}
+  finally{snapshotBusy=false;for(const id of ['snapshotSave','snapshotDelete','snapshotModalClose'])$(id).disabled=false}
+ }
+ $('yoyYearSelect').addEventListener('change',()=>{yoySelectedYear=$('yoyYearSelect').value;renderFinancialYOY()});
+ $('addFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,false,$('addFinancialSnapshot')));
+ $('captureFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureFinancialSnapshot')));
+ $('captureAccumulatedSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureAccumulatedSnapshot')));
+ $('snapshotList').addEventListener('click',e=>{const b=e.target.closest('[data-snapshot-edit]');if(b)openFinancialSnapshot(b.dataset.snapshotEdit,false,b)});
+ $('snapshotModalClose').addEventListener('click',closeFinancialSnapshot);$('financialSnapshotModal').addEventListener('click',e=>{if(e.target===$('financialSnapshotModal'))closeFinancialSnapshot()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('financialSnapshotModal').classList.contains('show'))closeFinancialSnapshot()});
+ for(const [,id] of snapshotFields)$(id).addEventListener('input',updateSnapshotFormTotal);
+ $('financialSnapshotForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(snapshotBusy)return;
+  const date=$('snapshotDate').value,amounts=financialSnapshotFormAmounts(),records=financialSnapshots();
+  if(!validSnapshotDate(date)||date>iso(new Date())||!amounts){snapshotError('Enter a valid date and non-negative balances.');return}
+  if(records.some(r=>r.date===date&&r.id!==snapshotEditingId)){snapshotError('A snapshot already exists for this date. Edit that saved record instead.');return}
+  const id=snapshotEditingId||globalThis.crypto?.randomUUID?.()||'snapshot-'+Date.now()+'-'+Math.random().toString(36).slice(2),record={id,date,...amounts};
+  const next=snapshotEditingId?records.map(r=>r.id===id?record:r):[...records,record];
+  if(await saveFinancialSnapshotList(next)){if(!yoySelectedYear||snapshotYear(record)>yoySelectedYear){yoySelectedYear=snapshotYear(record);renderFinancialYOY()}$('snapshotHistory').open=true;if(snapshotReturnFocus===$('captureAccumulatedSnapshot')){const status=$('snapshotCaptureStatus');status.textContent='Snapshot saved · '+snapshotDateLabel(record.date);status.hidden=false;clearTimeout(snapshotFeedbackTimer);snapshotFeedbackTimer=setTimeout(()=>{status.hidden=true},7000)}closeFinancialSnapshot()}
+ });
+ $('snapshotDelete').addEventListener('click',async()=>{if(snapshotBusy||!snapshotEditingId||!confirm('Delete this historical financial snapshot?'))return;if(await saveFinancialSnapshotList(financialSnapshots().filter(r=>r.id!==snapshotEditingId)))closeFinancialSnapshot()});
  initialize().catch(err=>{$('storageStatus').textContent='Unavailable';$('txList').innerHTML=`<div class="empty">UAF could not open its local database. ${escapeHtml(err.message)}<br>Try a modern browser and allow local site storage.</div>`;console.error('UAF local database initialization failed:',err)});
 })();
 </script>
