@@ -929,15 +929,22 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
 </style>
 
 <style>
-/* Experimental alignment reference only: second test, nominal height 556 CSS px. */
-#homeSurplusCard{min-height:556px}
-#payStatementCard,#statsOverviewPair,#savingsOverviewPair.allocation-expanded,#budgetView .budget-blue{min-height:var(--home-dashboard-height,556px)}
+/* Experimental display-mode alignment: 520 CSS px in a browser; 556 CSS px in standalone mode. */
+:root{--uaf-nominal-dashboard-height:520px}
+@media (display-mode:standalone){:root{--uaf-nominal-dashboard-height:556px}}
+html.uaf-standalone-mode{--uaf-nominal-dashboard-height:556px}
+#homeSurplusCard{min-height:var(--uaf-nominal-dashboard-height)}
+#payStatementCard,#statsOverviewPair,#savingsOverviewPair.allocation-expanded,#budgetView .budget-blue{min-height:var(--home-dashboard-height,var(--uaf-nominal-dashboard-height))}
 /* Distribute available height within the existing content, rather than append an empty spacer. */
 #budgetView .budget-blue{display:flex;flex-direction:column}
 #budgetView .budget-blue #budgetMoneyIn{flex:1 0 auto;align-content:space-between}
 #accumulatedBalanceCard.allocation-expanded .allocation-legend{gap:10px}
 #accumulatedBalanceCard #accumulatedDetails{margin-top:10px;padding-top:8px}
 </style>
+<script>
+/* iOS Home Screen fallback; presentation only. */
+if(window.navigator.standalone===true)document.documentElement.classList.add('uaf-standalone-mode');
+</script>
 </head>
 <body class="uaf-startup-active">
 <section id="uafStartup" class="uaf-startup-splash" aria-label="UAF splash screen">
