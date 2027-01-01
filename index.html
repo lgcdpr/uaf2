@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.59 — Personal Budget</title>
+<title>UAF 1.1.68 — Pill Navigation Test</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -378,6 +378,23 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 .light-theme #statsView .ratio-row>div:last-child{color:#087658!important}
 .light-theme #profileView #importBackup{background:transparent!important}
 /* Scenario comparison */
+/* UAF 1.1.62: collapsed budget allocation comparison. */
+#scenarioComparisonCard .comparison-visual{margin-top:10px}
+#scenarioComparisonCard .comparison-visual .comparison-period{margin:0 0 12px}
+#scenarioComparisonCard .comparison-allocation-row{margin:10px 0 13px}
+#scenarioComparisonCard .comparison-allocation-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:6px}
+#scenarioComparisonCard .comparison-allocation-label span{min-width:0;overflow-wrap:anywhere}
+#scenarioComparisonCard .comparison-allocation-label strong{flex:none;font-variant-numeric:tabular-nums}
+#scenarioComparisonCard .comparison-allocation-track{height:23px;display:flex;position:relative;overflow:hidden;border-radius:7px;background:var(--line)}
+#scenarioComparisonCard .comparison-allocation-track span{height:100%;display:block;flex:none}
+#scenarioComparisonCard .comparison-allocation-track .comparison-paycheck-mark{position:absolute;top:0;bottom:0;width:2px;background:var(--text);box-shadow:0 0 2px var(--panel);transform:translateX(-1px)}
+#scenarioComparisonCard .comparison-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:11px;color:var(--muted)}
+#scenarioComparisonCard .comparison-legend span{display:flex;align-items:center;gap:6px}
+#scenarioComparisonCard .comparison-legend i{width:9px;height:9px;border-radius:3px;flex:none}
+#scenarioComparisonCard .comparison-share{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#scenarioComparisonCard .comparison-share strong{color:var(--text);font-size:13px;text-align:right;overflow-wrap:anywhere}
+#scenarioComparisonCard .comparison-share-cell{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:3px}
+#scenarioComparisonCard .comparison-deficit{font-size:11px;color:var(--red);margin:5px 0 0}
 #scenarioComparisonCard .comparison-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 #scenarioComparisonCard .comparison-selects .field{margin:0}
 #scenarioComparisonCard select{min-width:0;padding:10px 7px;font-size:16px;min-height:44px}
@@ -431,6 +448,16 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #yoyGrowthCard .growth-compare-table th:first-child{width:29%;text-align:left}
 #yoyGrowthCard .growth-compare-table thead th{color:var(--muted)}
 #yoyGrowthCard .growth-compare-table tbody tr:last-child>*{font-weight:800;border-bottom:0}
+/* UAF 1.1.62: annual balance manager, preserving original dated snapshots. */
+#financialSnapshotsCard .annual-record-list{margin:4px 0 12px}
+#financialSnapshotsCard .annual-record-list .snapshot-record{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center}
+#financialSnapshotsCard .annual-record-list .snapshot-record strong{font-size:16px;overflow-wrap:anywhere;text-align:right}
+#financialSnapshotsCard .annual-record-list .snapshot-record b{font-size:17px}
+#financialSnapshotsCard .annual-record-list .snapshot-record small{font-size:10px;white-space:normal}
+#financialSnapshotsCard #snapshotHistory{border-top:1px solid var(--line);padding-top:5px}
+#financialSnapshotModal .snapshot-breakdown-choice{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:13px;font-weight:650}
+#financialSnapshotModal .snapshot-breakdown-choice input{width:20px;height:20px;flex:none}
+#financialSnapshotModal #snapshotYear{font-size:16px}
 #financialSnapshotsCard .snapshot-summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 3px}
 #financialSnapshotsCard .snapshot-summary strong{font-size:25px;font-weight:800;color:var(--green);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #financialSnapshotsCard .snapshot-summary span{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -480,6 +507,18 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 @media(max-width:360px){.wealth-heading{flex-wrap:wrap}.wealth-values strong{font-size:14px}}
 </style>
 <style>
+/* UAF 1.1.61: named records, scoped to Net Worth and DTI. */
+#netWorthCard .named-record-editor,#dtiCard .named-record-editor{border-top:1px solid var(--line);padding-top:10px;margin:12px 0}
+#netWorthCard .named-record-editor h3,#dtiCard .named-record-editor h3{font-size:13px;margin:0 0 8px}
+.named-record-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) auto;align-items:end;gap:6px;margin:8px 0}
+.named-record-row label{display:grid;gap:4px;font-size:11px;color:var(--muted);min-width:0}
+.named-record-row input{width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:8px 6px;min-height:44px}
+.named-record-row button{min-width:44px;padding:4px;font-size:20px}
+.named-record-summary{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:11px;color:var(--muted)}
+.named-record-summary h3{font-size:11px;margin:7px 0 4px}
+.named-record-summary .record-line{display:flex;justify-content:space-between;gap:10px;margin:4px 0;overflow-wrap:anywhere}
+.named-record-summary .record-line span:first-child{min-width:0}
+.named-record-summary .record-line strong{flex:none;color:var(--text);font-variant-numeric:tabular-nums}
 /* UAF 1.1.48: Savings Rate in the existing Net Worth dashboard. */
 .net-worth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 .net-worth-heading h2{min-width:0}
@@ -514,6 +553,14 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #financialGoalsCard .goal-row{border:0;padding:0;margin:0}
 #financialGoalsCard .goal-progress{margin:4px 0}
 #financialGoalsCard .goal-amounts{line-height:1.25}
+/* UAF 1.1.65: compact, read-only per-goal progress rings in the collapsed card. */
+#financialGoalsCard #goalPreview{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:9px}
+#financialGoalsCard #goalPreview:empty,#financialGoalsCard #financialGoalsBody:not([hidden])+#goalPreview{display:none}
+#financialGoalsCard .goal-preview-item{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+#financialGoalsCard .goal-preview-item svg{width:23px;height:23px;flex:0 0 23px}
+#financialGoalsCard .goal-preview-text{display:grid;gap:1px;min-width:0}
+#financialGoalsCard .goal-preview-text span{color:var(--muted);font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+#financialGoalsCard .goal-preview-text strong{font-size:13px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums}
 .goal-management{border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
 .goal-management .field{margin:0 0 7px}
 .goal-controls{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:6px}
@@ -691,7 +738,11 @@ html.light-theme #savingsView #contributionsCard .budget-entry button{color:var(
 #accumulatedDetails{margin-top:10px}
 #retirementCard #retirementManagement{margin-top:10px}
 #addCustomRetirement{width:100%;border-color:var(--green);color:var(--green);background:transparent}
-.retirement-card .retirement-tile[data-custom-account] span{overflow-wrap:anywhere}
+.retirement-card .retirement-tile span{overflow-wrap:anywhere}
+.retirement-card .retirement-tile[data-account-type="savings"] svg{color:var(--alloc-savings)}
+.retirement-card .retirement-tile[data-account-type="mixed"] svg{color:var(--muted)}
+.light-theme .retirement-card .retirement-tile[data-account-type="savings"] svg{color:#087e8e}
+.light-theme .retirement-card .retirement-tile[data-account-type="mixed"] svg{color:var(--muted)}
 .retirement-card .retirement-tile[data-account-type="401k"] svg{color:var(--alloc-401k)}
 .retirement-card .retirement-tile[data-account-type="ira"] svg{color:var(--alloc-ira)}
 .retirement-card .retirement-tile[data-account-type="cd"] svg{color:var(--alloc-cd)}
@@ -929,7 +980,7 @@ body.uaf-startup-active .uaf-header-logo{visibility:hidden}
 </style>
 
 <style>
-/* Experimental display-mode alignment: 520 CSS px in a browser; 556 CSS px in standalone mode. */
+/* UAF 1.1.60: approved display-mode alignment; 520 CSS px in a browser, 556 CSS px in standalone mode. */
 :root{--uaf-nominal-dashboard-height:520px}
 @media (display-mode:standalone){:root{--uaf-nominal-dashboard-height:556px}}
 html.uaf-standalone-mode{--uaf-nominal-dashboard-height:556px}
@@ -940,6 +991,31 @@ html.uaf-standalone-mode{--uaf-nominal-dashboard-height:556px}
 #budgetView .budget-blue #budgetMoneyIn{flex:1 0 auto;align-content:space-between}
 #accumulatedBalanceCard.allocation-expanded .allocation-legend{gap:10px}
 #accumulatedBalanceCard #accumulatedDetails{margin-top:10px;padding-top:8px}
+</style>
+<style>
+/* Unofficial UI test: floating pill navigation, based on UAF 1.1.68.
+   Keep the top edge of the navigation at the baseline 84px + safe area. */
+body > .bottom-nav{
+  width:min(calc(100% - 28px),452px);
+  height:72px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  border:1px solid rgba(139,154,178,.27);
+  border-radius:36px;
+  padding:5px;
+  column-gap:3px;
+  background:#151a23;
+  background:rgba(21,26,35,.94);
+  box-shadow:0 8px 28px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
+body > .bottom-nav .nav-item{border-radius:29px;min-width:0;height:100%;gap:4px;padding:4px 1px;touch-action:manipulation}
+body > .bottom-nav .nav-item.active{background:rgba(151,177,216,.13)}
+body > .bottom-nav .nav-item:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+html.light-theme body > .bottom-nav{background:#f7f9fc;background:rgba(250,251,253,.94);border-color:rgba(80,99,126,.20);box-shadow:0 7px 23px rgba(35,48,72,.16)}
+html.light-theme body > .bottom-nav .nav-item.active{background:rgba(65,107,165,.12)}
+@media(min-width:700px){body > .bottom-nav{bottom:calc(40px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){body > .bottom-nav{width:calc(100% - 16px);column-gap:1px;padding:4px}body > .bottom-nav .nav-item{font-size:9px}}
 </style>
 <script>
 /* iOS Home Screen fallback; presentation only. */
@@ -1032,9 +1108,9 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <button class="save-btn" id="saveSalary" type="button">Use monthly net salary as income</button>
       <div id="salaryApplyBody" hidden><p class="subtle">Calculator values are estimates until saved. Saving updates the Pay Statement and creates or updates a Salary income entry in the current budget version. Employer 401(k) match is shown separately and is not take-home pay. Tax rates are editable estimates, not a payroll tax calculator.</p></div></section>
     <details class="card" id="salaryCalculator"><summary><span class="income-summary-stack"><span class="income-title"><svg class="income-icon income-blue" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v3H8zM8 13h1m6 0h1m-8 4h1m6 0h1"/></svg><span>Salary Statement Calculator</span></span><span class="income-summary-label"><span id="draftPeriod">Monthly</span> estimate</span><span class="stat-grid calculator-preview"><span class="stat"><small>Gross salary</small><strong id="draftGross">$0.00</strong></span><span class="stat"><small>Net salary</small><strong id="draftNet">$0.00</strong></span></span></span></summary><p class="subtle">Calculate your take-home pay using the salary statement structure from La Tablita. Values are per pay period unless noted.</p><h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-green" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-6 4h6v4h-6a2 2 0 0 1 0-4Z"/></svg><span>Earnings</span></span></h2><div class="form-grid"><div class="field"><label for="salaryRate">Hourly rate ($)</label><input id="salaryRate" type="number" min="0" step="0.01" value="10"></div><div class="field"><label for="salaryHours">Period hours</label><input id="salaryHours" type="number" min="0" step="0.01" value="80"></div><div class="field"><label for="salaryBonus">Bonus ($)</label><input id="salaryBonus" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="salaryPeriods">Pay periods / month</label><input id="salaryPeriods" type="number" min="1" max="5" step="any" value="2" aria-describedby="salaryPeriodsNote"></div></div><p class="subtle" id="salaryPeriodsNote">Average pay periods per month: twice monthly = 2; every two weeks = 2.166666667; weekly = 4.333333333. Budget estimates use 52 weeks and 26 biweekly periods per year.</p>
-      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-blue" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-6 9 6H3Zm1 10h16M3 22h18M6 9v7m6-7v7m6-7v7"/></svg><span>Pre-tax deductions</span></span></h2><div class="form-grid"><div class="field"><label for="salary401kMode">401(k) contribution type</label><select id="salary401kMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></div><div class="field"><label for="salary401k">401(k) contribution</label><input id="salary401k" type="number" min="0" step="0.01" value="10"></div></div>
-      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-red" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm3 5h8m-8 4h8m-8 4h5"/></svg><span>Taxes</span></span></h2><div class="form-grid"><div class="field"><label for="salarySocial">Social Security (%)</label><input id="salarySocial" type="number" min="0" max="100" step="0.001" value="6.2"></div><div class="field"><label for="salaryMedicare">Medicare (%)</label><input id="salaryMedicare" type="number" min="0" max="100" step="0.001" value="1.45"></div><div class="field"><label for="salaryIncomeTax">Income tax withholding (%)</label><input id="salaryIncomeTax" type="number" min="0" max="100" step="0.001" value="10.137"></div><div class="field"><label for="salaryOtherTax">Other taxes ($)</label><input id="salaryOtherTax" type="number" min="0" step="0.01" value="0"></div></div>
-      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-violet" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3-3h4a2 2 0 0 1 0 4h-3m3 0 5-3a2 2 0 0 1 2 3l-7 5H7l-4-2M3 11v9M17 3v6m-3-3h6"/></svg><span>Reimbursements &amp; match</span></span></h2><div class="form-grid"><div class="field"><label for="salaryReimburse">Reimbursements ($)</label><input id="salaryReimburse" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="salaryMatch">Employer 401(k) match (%)</label><input id="salaryMatch" type="number" min="0" step="0.01" value="25"></div></div>
+      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-blue" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-6 9 6H3Zm1 10h16M3 22h18M6 9v7m6-7v7m6-7v7"/></svg><span>Pre-tax deductions</span></span></h2><div class="form-grid"><div class="field"><label for="salary401kMode">401(k) contribution type</label><select id="salary401kMode"><option value="amount">Amount ($)</option><option value="percent">Percentage (%)</option></select></div><div class="field"><label for="salary401k">401(k) contribution</label><input id="salary401k" type="number" min="0" step="0.01" value="0"></div></div>
+      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-red" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Zm3 5h8m-8 4h8m-8 4h5"/></svg><span>Taxes</span></span></h2><div class="form-grid"><div class="field"><label for="salarySocial">Social Security (%)</label><input id="salarySocial" type="number" min="0" max="100" step="0.001" value="6.2"></div><div class="field"><label for="salaryMedicare">Medicare (%)</label><input id="salaryMedicare" type="number" min="0" max="100" step="0.001" value="1.45"></div><div class="field"><label for="salaryIncomeTax">Income tax withholding (%)</label><input id="salaryIncomeTax" type="number" min="0" max="100" step="0.0001" value="10.4568"></div><div class="field"><label for="salaryOtherTax">Other taxes ($)</label><input id="salaryOtherTax" type="number" min="0" step="0.01" value="0"></div></div>
+      <h2 class="income-form-heading"><span class="income-title"><svg class="income-icon income-violet" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3-3h4a2 2 0 0 1 0 4h-3m3 0 5-3a2 2 0 0 1 2 3l-7 5H7l-4-2M3 11v9M17 3v6m-3-3h6"/></svg><span>Reimbursements &amp; match</span></span></h2><div class="form-grid"><div class="field"><label for="salaryReimburse">Reimbursements ($)</label><input id="salaryReimburse" type="number" min="0" step="0.01" value="0"></div><div class="field"><label for="salaryMatch">Employer 401(k) match (%)</label><input id="salaryMatch" type="number" min="0" step="0.01" value="0"></div></div>
     </details>
   </section>
   <section class="view" id="statsView">
@@ -1049,12 +1125,12 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <div id="runwayBody" hidden><div class="runway-details"><div><span>Liquid savings available</span><strong id="runwayLiquid">—</strong></div><div><span>Monthly essential expenses</span><strong id="runwayEssentials">$0.00</strong></div><div><span>Monthly non-essential expenses</span><strong id="runwayNonessentials">$0.00</strong></div><div class="runway-full-expense"><span>Total monthly living expenses</span><strong id="runwayTotalExpenses">$0.00</strong></div></div>
       <div class="runway-delta-box"><small>Extra runway with essentials-only spending</small><strong id="runwayDelta">—</strong></div>
       <p class="health-note" id="runwayDataNote"></p><p class="health-note">Core = liquid savings ÷ monthly essentials. Baseline = liquid savings ÷ (monthly essentials + non-essentials). No incoming salary, investment withdrawals or ongoing savings/401(k) contributions assumed.</p>
-      <p class="health-note">Includes Savings BPPR, Savings BPPR ATH, Savings PenFed and Savings Coopaca only. CDs, IRAs, 401(k), credit limits and gift cards are excluded.</p>
+      <p class="health-note">Includes accounts classified as Savings only. CDs, IRAs, 401(k), credit limits and gift cards are excluded.</p>
       <p class="health-note">Bars show progress toward 6 months. UAF guide: 6+ months excellent, 3–&lt;6 good, 1–&lt;3 fair, &lt;1 bad. Personal needs vary; FINRA’s common emergency-fund target is 3–6 months of expenses. Baseline is a planning estimate, not a guarantee.</p></div>
     </section>
     </div>
     
-    <section class="card preview-card" id="dtiCard"><h2>Debt-to-Income (DTI) Ratio</h2><div class="dti-layout"><div class="dti-ring" id="dtiRing"><strong id="dtiPercent">—</strong></div><div class="composition-legend"><div><span class="dot" style="background:#0079ad"></span> Monthly debt <strong id="dtiDebt">—</strong></div><div><span class="dot" style="background:#80c9df"></span> Gross monthly income <strong id="dtiGross">$0.00</strong></div></div></div><p class="subtle">Monthly debt payments ÷ gross monthly income × 100. Around 36% or below is generally favorable; 37–43% is elevated; above 43% may limit borrowing. Lender limits vary.</p><details><summary>Choose recurring debt payments</summary><p class="subtle">Select only loan, mortgage and required credit payments already recorded as expenses. Do not select ordinary bills or savings. Save an empty selection to confirm no debt.</p><div id="dtiChoices"></div><button type="button" class="save-btn" id="dtiSave">Save debt selection</button></details><p class="subtle" id="dtiStatus"></p></section>
+    <section class="card preview-card" id="dtiCard"><h2>Debt-to-Income (DTI) Ratio</h2><div class="dti-layout"><div class="dti-ring" id="dtiRing"><strong id="dtiPercent">—</strong></div><div class="composition-legend"><div><span class="dot" style="background:#0079ad"></span> Monthly debt <strong id="dtiDebt">—</strong></div><div><span class="dot" style="background:#80c9df"></span> Gross monthly income <strong id="dtiGross">$0.00</strong></div></div></div><p class="subtle">Monthly debt payments ÷ gross monthly income × 100. UAF rating: ≤25% Excellent · >25–36% Good · >36–43% Fair · >43% Bad. App-defined guide; lender limits vary.</p><details><summary>Choose recurring debt payments</summary><p class="subtle">Select only loan, mortgage and required credit payments already recorded as expenses. Do not select ordinary bills or savings. Save with no selected or custom payments to confirm no debt.</p><div id="dtiChoices"></div><div class="named-record-editor"><h3>Custom monthly debt payments</h3><p class="health-note">Add required monthly payments not already selected above. Do not count the same debt payment twice.</p><div id="dtiCustomRows"></div><button type="button" class="wealth-add" data-add-named="dtiCustomRows">+ Add custom payment</button></div><button type="button" class="save-btn" id="dtiSave">Save debt selection</button></details><p class="health-status" id="dtiStatus" aria-live="polite"></p></section>
     <section class="card" id="creditCardsCard" aria-labelledby="creditCardsTitle">
       <div class="credit-heading"><h2 id="creditCardsTitle"><button type="button" class="dashboard-toggle" id="creditCardsToggle" aria-expanded="false" aria-controls="creditCardsBody"><span>Credit Cards</span><span class="credit-heading-right"><span id="creditCardCount">0 cards</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h2></div>
       <div class="credit-total-label">Total credit limit</div><div class="credit-total-row"><div id="creditCardsTotal" aria-live="polite">$0.00</div><button type="button" id="creditCardShuffle" disabled aria-label="Bring next card to front" title="Next card"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 7 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.4 5-3.6M14 8.8C15.6 6.8 17 6 19 6h2m-4-4 4 4-4 4"/></svg></button></div>
@@ -1080,12 +1156,19 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
 
     <section class="card" id="scenarioComparisonCard" aria-labelledby="scenarioComparisonTitle">
       <h2 id="scenarioComparisonTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="scenarioComparisonBody">Budget Scenario Comparison<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+      <div class="comparison-visual" id="comparisonVisual" hidden>
+        <p class="comparison-period" id="comparisonVisualPeriod"></p>
+        <div id="comparisonAllocationRows"></div>
+        <div class="comparison-legend"><span><i style="background:#2596be"></i>Essentials</span><span><i style="background:#dc6076"></i>Non-Essentials</span><span><i style="background:#9568d9"></i>Savings</span><span><i style="background:#13b887"></i>Surplus</span></div>
+        <div class="comparison-share"><span>Surplus share</span><strong id="comparisonSurplusShare">—</strong></div>
+        <p class="comparison-note" id="comparisonVisualNote" hidden></p>
+      </div>
+      <p class="comparison-note" id="comparisonEmpty">Create a second budget version to compare.</p>
       <div id="scenarioComparisonBody" hidden>
         <div class="comparison-selects"><div class="field"><label for="comparisonA">Version A</label><select id="comparisonA"></select></div><div class="field"><label for="comparisonB">Version B</label><select id="comparisonB"></select></div></div>
         <p class="comparison-period" id="comparisonPeriod"></p>
-        <p class="comparison-note" id="comparisonEmpty">Create a second budget version to compare.</p>
         <table id="comparisonTable" hidden aria-label="Budget versions and differences"><thead><tr><th scope="col">Metric</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Δ B − A</th></tr></thead><tbody id="comparisonRows"></tbody></table>
-        <p class="comparison-note" id="comparisonExplanation" hidden>Positive deltas mean version B is higher than A. Paycheck and surplus use the saved salary statement; bonus is separate. Credit limits and accumulated balances are excluded.</p>
+        <p class="comparison-note" id="comparisonExplanation" hidden>Positive deltas mean version B is higher than A. Percentages are shares of each version’s paycheck. Paycheck and surplus use the saved salary statement; bonus is separate. Credit limits and accumulated balances are excluded.</p>
       </div>
     </section>
     <section class="card balance-card budget-dashboard budget-gray"><h2 class="eyebrow"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="essentialBody">Money Out | Essentials<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="budget-group-total essential-total" id="budgetEssentialTotal">$0.00</div><div class="money-out-meta"><span id="budgetEssentialCount">0 expense entries</span><strong class="essential-total" id="budgetEssentialShare">— of paycheck</strong></div><div class="money-out-bar" id="budgetEssentialBar" role="img" aria-label="Share of paycheck unavailable"><span class="essential-bar-fill" id="budgetEssentialFill"></span></div><div id="essentialBody" hidden><ul id="budgetMoneyOut" style="list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;font-size:14px;font-weight:600"></ul><button type="button" class="save-btn" data-add-group="essential">+ Add Transaction Entry</button></div></section>
@@ -1108,9 +1191,13 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <div class="wealth-values"><div><small>Total assets</small><strong id="netWorthAssets">—</strong></div><div><small>Total liabilities</small><strong id="netWorthDebts">—</strong></div></div>
       <p class="health-note">Net worth = what you own − what you owe. Savings and retirement balances are included automatically. Credit limits are not debts.</p><p class="health-note" id="netWorthRateNote">Savings rate = (recorded savings + employee/employer 401(k) contributions) ÷ (paycheck + employee/employer 401(k) contributions) × 100. Excludes unallocated surplus. 20% is a flexible budgeting benchmark.</p>
       <details id="netWorthDetails" class="wealth-editor"><summary>Edit other assets &amp; liabilities</summary>
-        <p class="health-note">Active budget version only. Enter current values not already counted in UAF, and total outstanding debt (not monthly payments). Enter 0 if none.</p>
-        <form id="netWorthForm"><div class="field"><label for="netWorthOther">Other assets ($)</label><input id="netWorthOther" type="number" min="0" max="10000000000" step="0.01" required placeholder="Home, vehicle, other accounts"></div><div class="field"><label for="netWorthLiability">Outstanding liabilities ($)</label><input id="netWorthLiability" type="number" min="0" max="10000000000" step="0.01" required placeholder="Mortgage, loans, card balances"></div><button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button></form>
-      </details><p class="health-note">UAF equity guide (net worth ÷ assets): ≥50% excellent, ≥25% good, 0–&lt;25% fair, negative bad. This is not a universal financial-health score.</p></div>
+        <p class="health-note">Active budget version only. Tracked savings and retirement balances are already included. Other assets are optional; add only values not already counted in UAF. Liabilities are outstanding balances, not monthly payments. Save with no liabilities to confirm none.</p>
+        <form id="netWorthForm" novalidate>
+          <div class="named-record-editor"><h3>Other assets (optional)</h3><div id="netWorthOtherRows"></div><button type="button" class="wealth-add" data-add-named="netWorthOtherRows">+ Add asset</button></div>
+          <div class="named-record-editor"><h3>Outstanding liabilities</h3><div id="netWorthDebtRows"></div><button type="button" class="wealth-add" data-add-named="netWorthDebtRows">+ Add liability</button></div>
+          <p id="netWorthFormError" class="health-note" role="alert" hidden style="color:var(--red)"></p><button class="save-btn" type="submit" id="netWorthSave">Save net worth inputs</button>
+        </form>
+      </details><p class="health-note">UAF equity guide (net worth ÷ assets): ≥50% excellent, ≥25% good, 0–&lt;25% fair, negative bad. This is not a universal financial-health score.</p><div class="named-record-summary" id="netWorthRecords"></div></div>
     </section>
     <section class="card allocation-expanded" id="accumulatedBalanceCard"><h2><button type="button" class="dashboard-toggle" id="accumulatedToggle" aria-expanded="true" aria-controls="accumulatedDetails">Total accumulated balance<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="accumulated-total-row"><div id="accumulatedBalanceTotal">$0.00</div><button id="captureAccumulatedSnapshot" type="button" aria-label="Capture financial snapshot" title="Capture financial snapshot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13.5" r="4"/></svg></button></div><div class="allocation" id="balanceAllocation"></div><div id="accumulatedDetails"><p class="subtle">Current savings and retirement balances · independent of budget time period.</p></div><p id="snapshotCaptureStatus" class="subtle" role="status" hidden></p></section>
     </div>
@@ -1121,7 +1208,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <div id="contributionsBody" hidden><div class="contrib-group"><h3 class="contrib-savings">Savings contributions</h3><ul id="contributionList"></ul></div>
       <div class="contrib-group"><h3 class="contrib-retirement">Retirement contributions</h3><div id="budgetSavings"></div></div>
       <button type="button" class="save-btn" id="addContribution">Add Contribution</button><p class="subtle">Tap a contribution amount to edit it. 401K uses the Salary Statement Calculator. Other savings are included in the total.</p></div></section>
-    <section class="card retirement-card" id="retirementCard"><h2><button type="button" class="dashboard-toggle" id="retirementManageToggle" aria-expanded="false" aria-controls="retirementManagement">Savings &amp; Retirement Balances<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="retirement-summary"><div><small>Savings</small><strong id="retirementSavings">$0.00</strong></div><div><small>Retirement</small><strong id="retirementPension">$0.00</strong></div></div><div class="retirement-grid" id="retirementGrid"><button type="button" class="retirement-tile" data-retirement="savings-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings BPPR</span><strong id="retirement-savings-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-ath"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings BPPR ATH</span><strong id="retirement-savings-ath">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings PenFed</span><strong id="retirement-savings-penfed">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>Savings Coopaca</span><strong id="retirement-savings-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="401k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-5M12 20V8M19 20V2"/></svg><span>401(k)</span><strong id="retirement-401k">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA BPPR</span><strong id="retirement-ira-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA Coopaca</span><strong id="retirement-ira-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="cds-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9M12 15C5 15 3 10 3 8c5 0 9 2 9 7ZM12 12c0-6 4-9 9-9 0 6-4 9-9 9ZM7 22h10"/></svg><span>CDs Penfed</span><strong id="retirement-cds-penfed">$0.00</strong></button></div><div id="retirementManagement" hidden><button type="button" id="addCustomRetirement" class="wealth-add">+ Add Account</button></div></section>
+    <section class="card retirement-card" id="retirementCard"><h2><button type="button" class="dashboard-toggle" id="retirementManageToggle" aria-expanded="false" aria-controls="retirementManagement">Savings &amp; Retirement Balances<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2><div class="retirement-summary"><div><small>Savings</small><strong id="retirementSavings">$0.00</strong></div><div><small>Retirement</small><strong id="retirementPension">$0.00</strong></div></div><div class="retirement-grid" id="retirementGrid"><button type="button" class="retirement-tile" data-retirement="savings-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>savings</span><strong id="retirement-savings-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-ath"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>savings</span><strong id="retirement-savings-ath">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>savings</span><strong id="retirement-savings-penfed">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="savings-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8c-1-2-3-3-6-3-5 0-8 3-8 7 0 3 2 5 4 6v3h4v-2h3v2h4v-4l2-2v-4h-3V5l-3 2M5 11C2 11 2 9 2 8"/><path d="M16 10h.01"/></svg><span>savings</span><strong id="retirement-savings-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="401k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-5M12 20V8M19 20V2"/></svg><span>401(k)</span><strong id="retirement-401k">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-bppr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA</span><strong id="retirement-ira-bppr">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="ira-coopaca"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0H2ZM12 2V1M12 12v7a2.5 2.5 0 0 0 5 0"/></svg><span>IRA</span><strong id="retirement-ira-coopaca">$0.00</strong></button><button type="button" class="retirement-tile" data-retirement="cds-penfed"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9M12 15C5 15 3 10 3 8c5 0 9 2 9 7ZM12 12c0-6 4-9 9-9 0 6-4 9-9 9ZM7 22h10"/></svg><span>CD</span><strong id="retirement-cds-penfed">$0.00</strong></button></div><div id="retirementManagement" hidden><button type="button" id="addCustomRetirement" class="wealth-add">+ Add Account</button></div></section>
     <section class="card" id="financialGoalsCard" aria-labelledby="financialGoalsTitle">
       <h2 id="financialGoalsTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="financialGoalsBody">Financial Goals<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
       <p class="tool-count" id="goalCount">0 goals</p><div id="financialGoalsBody" hidden>
@@ -1134,11 +1221,12 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
         <div class="wealth-actions"><button id="goalSave" class="save-btn" type="submit">Save goal</button><button id="goalCancel" type="button">Cancel</button></div>
       </form></div>
       <p class="health-note">Manually track amounts set aside for each goal. Shared across budget versions; these amounts do not change account balances or net worth.</p></div>
+      <div id="goalPreview" aria-label="Goal progress summary"></div>
     </section>
     <section class="card preview-card" id="multiYearGrowthCard" aria-labelledby="multiYearGrowthTitle">
       <h2 id="multiYearGrowthTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="multiYearDetails">Multi-Year Growth<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
       <div id="multiYearEmpty" class="preview-value">—</div>
-      <p id="multiYearEmptyNote" class="preview-note">Add a financial snapshot to start tracking historical balances.</p>
+      <p id="multiYearEmptyNote" class="preview-note">Add a record in Annual Balance History to start tracking historical balances.</p>
       <div id="multiYearContent" hidden>
         <div class="growth-overview"><div class="growth-label">Latest accumulated balance</div><div class="growth-total" id="multiYearLatest"></div><div class="growth-label" id="multiYearDate"></div><div class="growth-change" id="multiYearChange"></div></div>
         <div id="multiYearDetails" hidden><svg id="multiYearChart" class="growth-chart" viewBox="0 0 330 180" role="img" aria-label="Accumulated balance by year"></svg>
@@ -1160,19 +1248,20 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       </div></div>
     </section>
     <section class="card" id="financialSnapshotsCard" aria-labelledby="financialSnapshotsTitle">
-      <h2 id="financialSnapshotsTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="financialSnapshotsBody">Financial Snapshots<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+      <h2 id="financialSnapshotsTitle"><button type="button" class="dashboard-toggle" aria-expanded="false" aria-controls="financialSnapshotsBody">Annual Balance History<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
       <div class="snapshot-summary"><strong id="snapshotLatestTotal" aria-live="polite">—</strong><span id="snapshotCount">0 snapshots</span></div>
       <p class="preview-note" id="snapshotLatestDate">No recorded balances yet.</p>
-      <div id="financialSnapshotsBody" hidden><div class="snapshot-actions"><button type="button" id="addFinancialSnapshot">+ Add snapshot</button><button type="button" id="captureFinancialSnapshot">Capture balances</button></div>
-      <details id="snapshotHistory"><summary>Saved snapshots</summary><div id="snapshotList"></div></details>
-      <p class="subtle">Record actual accumulated balances. Snapshots are shared across budget versions and are not affected by later budget changes.</p></div>
+      <div id="financialSnapshotsBody" hidden><div class="snapshot-actions"><button type="button" id="addFinancialSnapshot">+ Add Year</button><button type="button" id="captureFinancialSnapshot">Capture current balances</button></div>
+      <div id="annualSnapshotList" class="annual-record-list"></div>
+      <details id="snapshotHistory"><summary>All dated snapshots</summary><div id="snapshotList"></div></details>
+      <p class="subtle">The latest dated record for each year drives both growth dashboards. Add a historical total or capture current account balances. All dated records are retained, shared across budget versions and independent of later account changes.</p></div>
     </section>
   </section>
   <section class="view" id="profileView">
     <section class="card profile-identity-card" aria-label="Personal profile">
       <div class="profile-identity-row">
         <div class="profile-avatar" id="profileInitials" aria-hidden="true">U</div>
-        <div class="profile-identity-text"><h2 id="profileDisplayName">User</h2><p class="profile-identity-caption">Personal profile</p></div>
+        <div class="profile-identity-text"><h2 id="profileDisplayName">User</h2><p class="profile-identity-caption" id="profileIdentityCaption">Personal profile</p></div>
         <button type="button" id="profileEditName" class="profile-edit-button" aria-label="Edit profile name" aria-expanded="false" aria-controls="userProfileForm"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/></svg></button>
       </div>
       <form id="userProfileForm" hidden>
@@ -1208,14 +1297,14 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
       <button class="profile-action-row" id="exportBackup" type="button" aria-label="Export encrypted backup (.json)"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export encrypted backup</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <button class="profile-action-row" id="importBackup" type="button" aria-label="Import backup (.json)"><svg class="profile-icon profile-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Import backup</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <input type="file" id="backupFile" accept="application/json,.json" hidden>
-      <p class="subtle">New exports are password-encrypted. Keep your password safe; it cannot be recovered. Older unencrypted UAF backups can still be imported.</p>
+      <p class="subtle">Backups include this personal profile and its financial records. New exports are password-encrypted. Keep your password safe; it cannot be recovered. Older UAF backups can still be imported.</p>
     </section>
     <section class="card profile-card" id="profileSystem">
       <h2 class="profile-heading"><svg class="profile-icon profile-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.7 8.5 10 4.9-2.3 8.5-5.5 8.5-10v-5zM8 12l3 3 5-6"/></svg>Privacy &amp; System</h2>
-      <dl class="profile-system-list"><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.59</dd></div></dl>
+      <dl class="profile-system-list"><div><dt>Profile type</dt><dd id="profileTypeStatus">Checking…</dd></div><div><dt>Data storage</dt><dd id="storageStatus">Checking…</dd></div><div><dt>Connection policy</dt><dd>Local only</dd></div><div><dt>Application version</dt><dd>1.1.68 · UI test</dd></div></dl>
       <p class="subtle">Your financial information stays in this browser's local database. No cloud account, analytics, remote APIs or online synchronization. Browser storage can be removed if browser data is cleared.</p>
     </section>
-    <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear local data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
+    <section class="profile-danger-card"><button class="profile-action-row" id="resetData" type="button"><svg class="profile-icon profile-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Clear profile financial data</span><svg class="profile-icon profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></section>
     <footer class="uaf-profile-copyright">© 2026 Luis Cruz · Personal Tool</footer>
   </section>
 </main>
@@ -1239,7 +1328,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
     <div class="subtle">Your changes are saved automatically in this browser.</div>
   </form>
 </div>
-<div class="modal-backdrop" id="retirementModal" role="dialog" aria-modal="true" aria-labelledby="retirementTitle"><div class="modal"><div class="modal-head"><h2 id="retirementTitle">Savings</h2><button class="close" id="retirementClose" type="button" aria-label="Close">×</button></div><div class="preview-value" id="retirementTotal"></div><p class="subtle">Current account balances · independent of budget time period.</p><div id="retirementList"></div><form id="retirementForm"><h2 id="retirementFormTitle" style="font-size:17px">Add account</h2><div class="field"><label for="retirementName">Account name</label><input id="retirementName" required maxlength="80" placeholder="Account or institution"></div><div class="field"><label for="retirementBalance">Current balance ($)</label><input id="retirementBalance" type="number" min="0" max="999999999999" step="0.01" required inputmode="decimal"></div><button class="save-btn" type="submit">Save account</button><button class="save-btn" id="retirementCancel" type="button" style="background:#293444" hidden>Cancel edit</button></form><p class="subtle">Balances are manually maintained, not linked to financial institutions.</p></div></div>
+<div class="modal-backdrop" id="retirementModal" role="dialog" aria-modal="true" aria-labelledby="retirementTitle"><div class="modal"><div class="modal-head"><h2 id="retirementTitle">Savings</h2><button class="close" id="retirementClose" type="button" aria-label="Close">×</button></div><div class="preview-value" id="retirementTotal"></div><p class="subtle">Current account balances · independent of budget time period.</p><div id="retirementList"></div><form id="retirementForm"><h2 id="retirementFormTitle" style="font-size:17px">Add account</h2><div class="field"><label for="retirementName">Account name</label><input id="retirementName" required maxlength="80" placeholder="Account or institution"></div><div class="field"><label for="retirementBalance">Current balance ($)</label><input id="retirementBalance" type="number" min="0" max="999999999999" step="0.01" required inputmode="decimal"></div><div class="field"><label for="retirementType">Account type</label><select id="retirementType"><option value="savings">Savings</option><option value="401k">401(k)</option><option value="ira">IRA</option><option value="cd">Certificate of Deposit (CD)</option></select></div><button class="save-btn" id="retirementSave" type="submit">Save account</button><button class="save-btn" id="retirementCancel" type="button" style="background:#293444" hidden>Cancel edit</button></form><p class="subtle">Balances are manually maintained, not linked to financial institutions.</p></div></div>
 <div class="modal-backdrop" id="customRetirementModal" role="dialog" aria-modal="true" aria-labelledby="customRetirementTitle"><div class="modal"><div class="modal-head"><h2 id="customRetirementTitle">Add account</h2><button class="close" id="customRetirementClose" type="button" aria-label="Close">×</button></div><form id="customRetirementForm"><div class="field"><label for="customRetirementName">Account name</label><input id="customRetirementName" required maxlength="80" placeholder="Account or institution"></div><div class="field"><label for="customRetirementBalance">Current balance ($)</label><input id="customRetirementBalance" type="number" min="0" max="999999999999" step="0.01" required inputmode="decimal"></div><div class="field"><label for="customRetirementType">Account type</label><select id="customRetirementType"><option value="savings">Savings</option><option value="401k">401(k)</option><option value="ira">IRA</option><option value="cd">Certificate of Deposit (CD)</option></select></div><p class="subtle">Active budget version only. Enter a balance not already counted in another account or in other Net Worth assets.</p><button class="save-btn" id="customRetirementSave" type="submit">Save account</button><button type="button" class="wealth-add custom-account-delete" id="customRetirementDelete" hidden>Delete account</button></form></div></div>
 <div class="modal-backdrop" id="creditCardModal" role="dialog" aria-modal="true" aria-labelledby="creditCardModalTitle">
   <form class="modal" id="creditCardForm">
@@ -1279,15 +1368,21 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
 <div class="modal-backdrop" id="financialSnapshotModal" role="dialog" aria-modal="true" aria-labelledby="snapshotModalTitle">
   <form class="modal" id="financialSnapshotForm">
     <div class="modal-head"><h2 id="snapshotModalTitle">Add financial snapshot</h2><button class="close" id="snapshotModalClose" type="button" aria-label="Close">×</button></div>
-    <div class="field"><label for="snapshotDate">Snapshot date</label><input id="snapshotDate" type="date" min="1900-01-01" required></div>
+    <div class="field" id="snapshotYearField"><label for="snapshotYear">Year</label><select id="snapshotYear"></select></div>
+    <div class="field"><label for="snapshotDate">Balance date</label><input id="snapshotDate" type="date" min="1900-01-01" required></div>
+    <p class="health-note" id="snapshotDateHelp">Year-end is the default for past years. Change the date if the balance was recorded on a different day.</p>
     <p class="subtle" id="snapshotCaptureNote" hidden></p>
+    <div id="snapshotTotalField" class="field"><label for="snapshotHistoricalTotal">Total accumulated balance ($)</label><input id="snapshotHistoricalTotal" type="number" min="0" max="3999999999.96" step=".01" inputmode="decimal" required placeholder="Enter balance"></div>
+    <label class="snapshot-breakdown-choice"><input id="snapshotBreakdown" type="checkbox"> Include account breakdown (total calculated)</label>
+    <div id="snapshotCategoryFields" hidden>
     <div class="field"><label for="snapshotSavings">Savings accounts ($)</label><input id="snapshotSavings" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshot401k">401(k) balance ($)</label><input id="snapshot401k" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshotIRAs">IRAs ($)</label><input id="snapshotIRAs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
     <div class="field"><label for="snapshotCDs">Certificates of Deposit ($)</label><input id="snapshotCDs" type="number" min="0" max="999999999.99" step=".01" inputmode="decimal" required></div>
+    </div>
     <div class="snapshot-preview-label">Total accumulated balance</div><div id="snapshotFormTotal" class="snapshot-preview-total" aria-live="polite">$0.00</div>
     <p id="snapshotFormError" role="alert" hidden></p>
-    <button type="submit" class="save-btn" id="snapshotSave">Save snapshot</button>
+    <button type="submit" class="save-btn" id="snapshotSave">Save balance</button>
     <button type="button" id="snapshotDelete" hidden>Delete snapshot</button>
   </form>
 </div>
@@ -1464,10 +1559,64 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const salaryFields=['salaryRate','salaryHours','salaryBonus','salaryPeriods','salary401kMode','salary401k','salarySocial','salaryMedicare','salaryIncomeTax','salaryOtherTax','salaryReimburse','salaryMatch'];
 
  function structuredCloneSafe(value){return JSON.parse(JSON.stringify(value))}
- function openDatabase(){
+ // 1.1.67: one persistent owner per database. The original database and schema
+ // remain intact; the identity is metadata in the existing settings store.
+ const PROFILE_IDENTITY_KEY='profileIdentity',PROFILE_IDENTITY_SCHEMA=1;
+ function validProfileIdentity(identity){
+  return !!identity&&typeof identity==='object'&&!Array.isArray(identity)&&identity.schemaVersion===PROFILE_IDENTITY_SCHEMA&&identity.type==='individual'&&typeof identity.id==='string'&&/^profile-[A-Za-z0-9_-]{16,100}$/.test(identity.id)&&typeof identity.createdAt==='string'&&Number.isFinite(Date.parse(identity.createdAt));
+ }
+ function createProfileIdentity(){
+  const id=globalThis.crypto?.randomUUID?.()||Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  return {schemaVersion:PROFILE_IDENTITY_SCHEMA,id:'profile-'+id,type:'individual',createdAt:new Date().toISOString()};
+ }
+ // Check and create in one read-write transaction. Simultaneous first opens
+ // must use the same ID, and the migration must not touch any financial store.
+ function ensureProfileIdentity(database){
+  return new Promise((resolve,reject)=>{
+   const tx=database.transaction('settings','readwrite'),store=tx.objectStore('settings'),request=store.get(PROFILE_IDENTITY_KEY);
+   let identity,migrationError;
+   request.onsuccess=()=>{
+    try{
+     const record=request.result;
+     if(record!==undefined){
+      if(!validProfileIdentity(record.value))throw new Error('Invalid local profile identity. Financial records have not been changed.');
+      identity=record.value;
+     }else{
+      identity=createProfileIdentity();store.add({key:PROFILE_IDENTITY_KEY,value:identity});
+     }
+    }catch(err){migrationError=err;tx.abort()}
+   };
+   tx.oncomplete=()=>resolve(identity);
+   tx.onerror=()=>reject(migrationError||tx.error||request.error||new Error('Could not read or save the profile identity.'));
+   tx.onabort=()=>reject(migrationError||tx.error||new Error('Profile identity migration was aborted.'));
+  });
+ }
+ // All settings, categories and transactions in this database belong to this
+ // descriptor. A future profile registry can point other IDs to separate DBs.
+ function activeProfile(){
+  const identity=settings[PROFILE_IDENTITY_KEY];
+  if(!validProfileIdentity(identity))return null;
+  const name=typeof settings.userName==='string'?settings.userName.trim():'';
+  return {...identity,name,databaseName:db?.name||DB_NAME};
+ }
+ function requireActiveProfile(){
+  const profile=activeProfile();if(!profile)throw new Error('The personal profile has not been initialized.');return profile;
+ }
+ function restoredProfileSettings(imported,current){
+  const identity=imported[PROFILE_IDENTITY_KEY];
+  if(Object.prototype.hasOwnProperty.call(imported,PROFILE_IDENTITY_KEY)&&!validProfileIdentity(identity))throw new Error('The backup contains an invalid or unsupported profile identity.');
+  if(!validProfileIdentity(current))throw new Error('The local profile has not been initialized.');
+  return {...imported,[PROFILE_IDENTITY_KEY]:structuredCloneSafe(identity||current)};
+ }
+ function clearedProfileSettings(current){
+  const identity=current[PROFILE_IDENTITY_KEY];
+  if(!validProfileIdentity(identity))throw new Error('The personal profile has not been initialized.');
+  return {openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true,[PROFILE_IDENTITY_KEY]:structuredCloneSafe(identity),userName:typeof current.userName==='string'?current.userName:'',scenarios:[defaultScenario()],activeScenarioId:'default'};
+ }
+ function openDatabase(databaseName=DB_NAME){
   return new Promise((resolve,reject)=>{
    if(!('indexedDB' in window)){reject(new Error('IndexedDB is unavailable in this browser.'));return}
-   const request=indexedDB.open(DB_NAME,DB_VERSION);
+   const request=indexedDB.open(databaseName,DB_VERSION);
    request.onupgradeneeded=()=>{
     const database=request.result;
     if(!database.objectStoreNames.contains('transactions'))database.createObjectStore('transactions',{keyPath:'id'});
@@ -1512,6 +1661,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   categories=Object.fromEntries(storedCategories.map(({name,...value})=>[name,value]));
   if(storedSettings.length)storedSettings.forEach(({key,value})=>settings[key]=value);
   else await writeAll();
+  settings[PROFILE_IDENTITY_KEY]=await ensureProfileIdentity(db);
   if(!settings.customCategoriesOnly){resetLegacyCategories();await writeAll()}
   if(Object.keys(categories).some(n=>n.trim().toLowerCase()==='bills 2')){removeBills2();await writeAll()}
   if(categories['STREAMING & CTV']||transactions.some(t=>t.category==='STREAMING & CTV')){normalizeStreamingCategory();await writeAll()}
@@ -1588,7 +1738,9 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $(id).innerHTML=`<div class="allocation-heading">${escapeHtml(title)}</div><p class="allocation-basis">${escapeHtml(description)}</p><div class="allocation-track" aria-hidden="true">${segments}</div><div class="allocation-legend${rows.length===3?' three':''}">${legend}</div>${note?`<p class="allocation-note${deficit?' shortfall':''}">${escapeHtml(note)}</p>`:''}`;
  }
  function renderProfileIdentity(){
-  const name=typeof settings.userName==='string'?settings.userName.trim():'';
+  const profile=activeProfile(),name=profile?.name||(typeof settings.userName==='string'?settings.userName.trim():'');
+  $('profileIdentityCaption').textContent=profile?'Personal profile · Active':'Personal profile';
+  $('profileTypeStatus').textContent=profile?'Individual':'Unavailable';
   const parts=name.split(/\s+/).filter(Boolean);
   const initials=parts.length?Array.from(parts[0])[0]+(parts.length>1?Array.from(parts[parts.length-1])[0]:''):'U';
   $('profileDisplayName').textContent=name||'User';
@@ -1701,8 +1853,18 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('transactionOutgoingBar').setAttribute('aria-label',expenses>0?'Living expenses '+livingShare.toFixed(1)+' percent; savings contributions '+savingsShare.toFixed(1)+' percent':'No outgoing transactions');
  }
  function paintComposition(ring,legend,rows){const total=rows.reduce((n,r)=>n+Math.max(0,r[1]),0);let pos=0;const stops=rows.filter(r=>r[1]>0).map(r=>{const start=pos;pos+=r[1]/total*100;return `${r[2]} ${start}% ${pos}%`});$(ring).style.background=stops.length?`conic-gradient(${stops.join(',')})`:'#77777744';$(legend).innerHTML=rows.map(([name,value,color])=>`<div class="legend-item"><span class="dot" style="background:${color}"></span><span>${escapeHtml(name)} · ${total?(value/total*100).toFixed(1):'0.0'}%</span><strong>${money(value)}</strong></div>`).join('');return total;}
- function renderDTI(){const v=committedSalary(),gross=v.gross*v.periods,items=monthTx().filter(t=>t.type==='expense'&&allocation(t)!=='savings'),saved=settings.dtiByScenario?.[settings.activeScenarioId],configured=Array.isArray(saved),selected=new Set(configured?saved:[]),debt=items.filter(t=>selected.has(t.id)).reduce((n,t)=>n+monthlyAmount(t),0),valid=configured&&gross>0,pct=valid?debt/gross*100:0,arc=Math.min(100,Math.max(0,pct));$('dtiGross').textContent=money(gross);$('dtiDebt').textContent=configured?money(debt):'—';$('dtiPercent').textContent=valid?pct.toFixed(1)+'%':'—';$('dtiRing').style.background=valid?`conic-gradient(#0079ad 0 ${arc}%,#80c9df ${arc}% 100%)`:'#77777744';$('dtiChoices').innerHTML=items.map(t=>`<label><input type="checkbox" value="${escapeHtml(t.id)}" ${selected.has(t.id)?'checked':''}><span>${escapeHtml(t.title)} · ${money(monthlyAmount(t))}/mo</span></label>`).join('')||'<p class="subtle">No expense transactions recorded.</p>';$('dtiStatus').textContent=!configured?'Debt selection not configured.':!gross?'Save salary to calculate DTI.':pct<=36?'Generally favorable range.':pct<=43?'Elevated range.':'High debt-to-income ratio.';}
- $('dtiSave').addEventListener('click',async()=>{const ids=[...$('dtiChoices').querySelectorAll('input:checked')].map(x=>x.value),next={...settings.dtiByScenario,[settings.activeScenarioId]:ids};try{await persistSetting('dtiByScenario',next);settings.dtiByScenario=next;renderDTI()}catch(e){alert('Could not save debt selection: '+e.message)}});
+ let dtiFormScenario=null,dtiFormEntry=null,dtiBusy=false;
+ function dtiCustomRecords(){const x=settings.dtiCustomByScenario?.[settings.activeScenarioId];return validNamedRecords(x)?x:null}
+ function dtiRating(pct){return pct<=25?'excellent':pct<=36?'good':pct<=43?'fair':'bad'}
+ function renderDTI(){const v=committedSalary(),gross=v.gross*v.periods,items=monthTx().filter(t=>t.type==='expense'&&allocation(t)!=='savings'),saved=settings.dtiByScenario?.[settings.activeScenarioId],custom=dtiCustomRecords(),configured=Array.isArray(saved)||custom!==null,selected=new Set(Array.isArray(saved)?saved:[]),debt=items.filter(t=>selected.has(t.id)).reduce((n,t)=>n+monthlyAmount(t),0)+namedTotal(custom||[])/100,valid=configured&&gross>0,pct=valid?debt/gross*100:0,arc=Math.min(100,Math.max(0,pct));$('dtiGross').textContent=money(gross);$('dtiDebt').textContent=configured?money(debt):'—';$('dtiPercent').textContent=valid?pct.toFixed(1)+'%':'—';$('dtiRing').style.background=valid?`conic-gradient(#0079ad 0 ${arc}%,#80c9df ${arc}% 100%)`:'#77777744';$('dtiChoices').innerHTML=items.map(t=>`<label><input type="checkbox" value="${escapeHtml(t.id)}" ${selected.has(t.id)?'checked':''}><span>${escapeHtml(t.title)} · ${money(monthlyAmount(t))}/mo</span></label>`).join('')||'<p class="subtle">No expense transactions recorded.</p>';const rating=valid?dtiRating(pct):'unrated';healthText('dtiStatus',rating,!configured?'Debt selection not configured.':!valid?'Save salary to calculate DTI.':healthNames[rating]+' - '+pct.toFixed(1)+'%');if(dtiFormScenario!==settings.activeScenarioId||dtiFormEntry!==custom){dtiFormScenario=settings.activeScenarioId;dtiFormEntry=custom;showNamedRows('dtiCustomRows',custom||[])}}
+ $('dtiSave').addEventListener('click',async()=>{
+  if(!db||dtiBusy)return;
+  const custom=readNamedRows('dtiCustomRows');if(!custom){alert('Enter a name and valid monthly amount for each custom payment, or remove unused rows.');return}
+  const scenario=settings.activeScenarioId,ids=[...$('dtiChoices').querySelectorAll('input:checked')].map(x=>x.value),next={...settings.dtiByScenario,[scenario]:ids},nextCustom={...settings.dtiCustomByScenario,[scenario]:custom};
+  dtiBusy=true;$('dtiSave').disabled=true;
+  try{const tx=db.transaction(['settings'],'readwrite'),ss=tx.objectStore('settings');ss.put({key:'dtiByScenario',value:next});ss.put({key:'dtiCustomByScenario',value:nextCustom});await transactionDone(tx);settings.dtiByScenario=next;settings.dtiCustomByScenario=nextCustom;renderDTI()}
+  catch(e){alert('Could not save debt selection: '+e.message)}finally{dtiBusy=false;$('dtiSave').disabled=false}
+ });
  $('spendingModes').addEventListener('click',e=>{const b=e.target.closest('[data-spending-mode]');if(!b)return;spendingMode=b.dataset.spendingMode;for(const x of $('spendingModes').querySelectorAll('button')){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}render()});
  function netCashFlowForPeriod(v,factor){return takeHomeForPeriod(v,factor)-groupTotal('essential')*factor-groupTotal('nonessential')*factor;}
  function renderBudget(){const v=committedSalary(),factor=periodFactor(period),scale=v.periods*factor,arr=monthTx(),summaryStat=(label,value,cls='',id='')=>`<div class="stat ${cls}"><small>${label}</small><strong${id?' id="'+id+'"':''}>${money(value)}</strong></div>`;
@@ -1751,7 +1913,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('categoryBars').addEventListener('click',e=>{const child=e.target.closest('[data-category-tx]');if(child){editStatsTransaction(monthTx().find(t=>t.id===child.dataset.categoryTx));return;}const toggle=e.target.closest('[data-toggle-category]');if(toggle){const key=JSON.stringify([settings.activeScenarioId,toggle.dataset.toggleCategory]),open=!expandedCategories.has(key);if(open)expandedCategories.add(key);else expandedCategories.delete(key);toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('.category-chevron').textContent=open?'▾':'▸';toggle.closest('.category-row').querySelector('.category-children').hidden=!open;return;}const b=e.target.closest('[data-edit-category]');if(!b)return;const items=categoryItems(b.dataset.editCategory);if(items.length===1){editStatsTransaction(items[0]);return;}if(!items.length)return;const choice=prompt('Choose a transaction to edit (amount per original billing period):\n'+items.map((t,i)=>`${i+1}. ${t.title} — ${money(Number(t.amount))} / ${t.frequency||'month'}`).join('\n'),'1');if(choice===null)return;const i=Number(choice)-1;if(Number.isInteger(i)&&items[i])editStatsTransaction(items[i]);});
  $('profileEditName').addEventListener('click',()=>setProfileNameEditor($('userProfileForm').hidden));
  $('profileCancelName').addEventListener('click',()=>{$('userName').value=typeof settings.userName==='string'?settings.userName:'';setProfileNameEditor(false);$('profileEditName').focus();});
- $('userProfileForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('userName').value.trim();try{await putRecord('settings',{key:'userName',value:name});settings.userName=name;$('userName').value=name;renderProfileIdentity();setProfileNameEditor(false);$('profileEditName').focus();alert('Name saved locally.');}catch(err){alert('Could not save name: '+err.message);}});
+ $('userProfileForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('userName').value.trim();try{requireActiveProfile();await putRecord('settings',{key:'userName',value:name});settings.userName=name;$('userName').value=name;renderProfileIdentity();setProfileNameEditor(false);$('profileEditName').focus();alert('Name saved locally.');}catch(err){alert('Could not save name: '+err.message);}});
 
  function editBudgetExpense(row){
   const category=row.firstChild.textContent,items=monthTx().filter(t=>t.type==='expense'&&t.category===category);let item=items[0];
@@ -1799,7 +1961,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const next=settings.scenarios.map(s=>s.id===id?{...s,yearCode:code,yearSubtitle:subtitle}:s);
   const controls=['scenarioSelect','newScenario','renameScenario','scenarioYearCode','scenarioYearSubtitle','saveScenarioYearCode'].map($);
   const disabled=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);yearCodeBusy=true;
-  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();status.textContent=code||subtitle?'Budget header saved.':'Budget header cleared.';status.hidden=false}
+  try{await putRecord('settings',{key:'scenarios',value:next});settings.scenarios=next;refreshYearCode();renderScenarioComparison();status.textContent=code||subtitle?'Budget header saved.':'Budget header cleared.';status.hidden=false}
   catch(err){status.textContent='Could not save year code: '+err.message;status.hidden=false}
   finally{yearCodeBusy=false;controls.forEach((c,i)=>c.disabled=disabled[i])}
  });
@@ -1811,6 +1973,31 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const bonus=rows.find(t=>t.type==='income'&&t.annualSalaryBonus===true);
   return {paycheck,essentials,nonessentials,savings,surplus:paycheck-savings-essentials-nonessentials,bonus:bonus?monthlyAmount(bonus)*factor:0};
  }
+ const comparisonAllocationGroups=[['Essentials','essentials','#2596be'],['Non-Essentials','nonessentials','#dc6076'],['Savings','savings','#9568d9'],['Surplus','surplus','#13b887']];
+ function comparisonShare(value,paycheck){return Number.isFinite(value)&&Number.isFinite(paycheck)&&paycheck>0?(value/paycheck*100).toFixed(1)+'%':'—'}
+ function comparisonAllocation(v){
+  const pieces=comparisonAllocationGroups.map(([label,key,color])=>({label,key,color,value:Math.max(0,v[key])}));
+  const sum=pieces.reduce((n,p)=>n+p.value,0),denom=Math.max(sum,v.paycheck,0);
+  return {pieces:pieces.map(p=>({...p,width:denom?p.value/denom*100:0})),marker:v.paycheck>0&&v.surplus<0&&denom>0?v.paycheck/denom*100:null,deficit:v.surplus<0,unfunded:v.paycheck<=0};
+ }
+ function renderComparisonAllocation(scenarios,va,vb){
+  const a=scenarios.find(x=>x.id===comparisonAId),b=scenarios.find(x=>x.id===comparisonBId);
+  const codes=[a?.yearCode,b?.yearCode],useCodes=codes.every(Boolean)&&codes[0]!==codes[1];
+  const entries=[[a,va,'A'],[b,vb,'B']];
+  $('comparisonVisualPeriod').textContent=$('comparisonPeriod').textContent;
+  $('comparisonAllocationRows').innerHTML=entries.map(([scenario,v,letter])=>{
+   const layout=comparisonAllocation(v),name=useCodes?scenario.yearCode:scenario?.name||letter;
+   const description='Version '+letter+': '+name+'; paycheck '+money(v.paycheck)+'; '+comparisonAllocationGroups.map(([label,key])=>label+' '+money(v[key])).join('; ');
+   const bars=layout.pieces.map(p=>'<span style="background:'+p.color+';width:'+p.width+'%"></span>').join('');
+   const marker=layout.marker===null?'':'<i class="comparison-paycheck-mark" style="left:'+layout.marker+'%"></i>';
+   const note=layout.unfunded?'No positive paycheck'+(layout.deficit?' · deficit '+money(-v.surplus):''):layout.deficit?'Deficit '+money(-v.surplus):'';
+   return '<div class="comparison-allocation-row"><div class="comparison-allocation-label"><span>'+escapeHtml(letter+' · '+name)+'</span><strong>'+money(v.paycheck)+'</strong></div><div class="comparison-allocation-track" role="img" aria-label="'+escapeHtml(description)+'">'+bars+marker+'</div>'+(note?'<p class="comparison-deficit">'+escapeHtml(note)+'</p>':'')+'</div>';
+  }).join('');
+  $('comparisonSurplusShare').textContent=comparisonShare(va.surplus,va.paycheck)+' → '+comparisonShare(vb.surplus,vb.paycheck);
+  const deficit=[va,vb].some(v=>v.surplus<0),missing=[va,vb].some(v=>v.paycheck<=0),note=$('comparisonVisualNote');
+  note.hidden=!deficit&&!missing;
+  note.textContent=[deficit?'Deficit bars show total outflows; the vertical marker indicates available paycheck when positive.':'',missing?'Paycheck shares are unavailable without positive saved pay.':''].filter(Boolean).join(' ');
+ }
  function renderScenarioComparison(){
   const scenarios=Array.isArray(settings.scenarios)?settings.scenarios:[],a=$('comparisonA'),b=$('comparisonB'),ids=scenarios.map(x=>x.id);
   if(!ids.includes(comparisonAId))comparisonAId=ids.includes(settings.activeScenarioId)?settings.activeScenarioId:(ids[0]||'');
@@ -1821,13 +2008,15 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   a.value=comparisonAId;b.value=comparisonBId;a.disabled=b.disabled=scenarios.length<2;
   $('comparisonPeriod').textContent=({week:'Weekly',biweekly:'Bi-Weekly',month:'Monthly',year:'Yearly'})[period]+' comparison';
   const ready=!!comparisonAId&&!!comparisonBId&&comparisonAId!==comparisonBId;
-  $('comparisonEmpty').hidden=ready;$('comparisonTable').hidden=!ready;$('comparisonExplanation').hidden=!ready;
-  if(!ready){$('comparisonRows').replaceChildren();return}
+  $('comparisonEmpty').hidden=ready;$('comparisonVisual').hidden=!ready;$('comparisonTable').hidden=!ready;$('comparisonExplanation').hidden=!ready;
+  if(!ready){$('comparisonRows').replaceChildren();$('comparisonAllocationRows').replaceChildren();return}
   const factor=periodFactor(period),va=scenarioComparisonValues(comparisonAId,factor),vb=scenarioComparisonValues(comparisonBId,factor);
+  renderComparisonAllocation(scenarios,va,vb);
   const rows=[['Paycheck','paycheck'],['Essentials','essentials'],['Non-Essentials','nonessentials'],['Savings','savings'],['Surplus','surplus']];
   if(va.bonus||vb.bonus)rows.push(['Bonus (separate)','bonus']);
   const cents=x=>Math.sign(x)*Math.round((Math.abs(x)+Number.EPSILON)*100),delta=(x,y)=>{const d=(cents(y)-cents(x))/100;return d>0?'+'+money(d):d<0?'−'+money(-d):money(0)};
-  $('comparisonRows').innerHTML=rows.map(([label,key])=>'<tr'+(key==='surplus'?' class="comparison-surplus"':'')+'><th scope="row">'+label+'</th><td>'+money(cents(va[key])/100)+'</td><td>'+money(cents(vb[key])/100)+'</td><td class="comparison-delta">'+delta(va[key],vb[key])+'</td></tr>').join('');
+  const cell=(v,key)=>money(cents(v[key])/100)+(key==='bonus'?'':'<small class="comparison-share-cell">'+comparisonShare(v[key],v.paycheck)+'</small>');
+  $('comparisonRows').innerHTML=rows.map(([label,key])=>'<tr'+(key==='surplus'?' class="comparison-surplus"':'')+'><th scope="row">'+label+'</th><td>'+cell(va,key)+'</td><td>'+cell(vb,key)+'</td><td class="comparison-delta">'+delta(va[key],vb[key])+'</td></tr>').join('');
  }
  $('comparisonA').addEventListener('change',()=>{const previous=comparisonAId;comparisonAId=$('comparisonA').value;if(comparisonAId===comparisonBId)comparisonBId=previous;renderScenarioComparison()});
  $('comparisonB').addEventListener('change',()=>{const previous=comparisonBId;comparisonBId=$('comparisonB').value;if(comparisonAId===comparisonBId)comparisonAId=previous;renderScenarioComparison()});
@@ -1846,7 +2035,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const setMap=(key,value)=>{next[key]={...(settings[key]||{}),[id]:value}};
   if(sourceId){
    for(const t of transactions.filter(t=>(t.scenarioId||'default')===sourceId)){const copy={...structuredCloneSafe(t),id:uid(),scenarioId:id};idMap.set(t.id,copy.id);copied.push(copy)}
-   for(const key of ['salaryByScenario','retirementByScenario','lunchByScenario','netWorthByScenario'])if(settings[key]?.[sourceId]!==undefined)setMap(key,structuredCloneSafe(settings[key][sourceId]));
+   for(const key of ['salaryByScenario','retirementByScenario','lunchByScenario','netWorthByScenario','dtiCustomByScenario'])if(settings[key]?.[sourceId]!==undefined)setMap(key,structuredCloneSafe(settings[key][sourceId]));
    const salaryId=idMap.get(settings.salaryTransactionIds?.[sourceId]);if(salaryId)setMap('salaryTransactionIds',salaryId);
    if(Array.isArray(settings.dtiByScenario?.[sourceId]))setMap('dtiByScenario',settings.dtiByScenario[sourceId].map(x=>idMap.get(x)).filter(Boolean));
   }
@@ -1865,7 +2054,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   try{
    const tx=db.transaction(['transactions','settings'],'readwrite'),ts=tx.objectStore('transactions'),ss=tx.objectStore('settings');
    for(const item of copied)ts.add(item);
-   for(const key of ['scenarios','activeScenarioId','salaryByScenario','salaryTransactionIds','retirementByScenario','lunchByScenario','dtiByScenario','netWorthByScenario'])if(next[key]!==settings[key])ss.put({key,value:next[key]});
+   for(const key of ['scenarios','activeScenarioId','salaryByScenario','salaryTransactionIds','retirementByScenario','lunchByScenario','dtiByScenario','netWorthByScenario','dtiCustomByScenario'])if(next[key]!==settings[key])ss.put({key,value:next[key]});
    await transactionDone(tx);
    transactions.push(...copied);settings=next;resetLunch();comparisonAId=sourceId||settings.scenarios[0].id;comparisonBId=id;refreshScenarios();loadSalary();render();
    scenarioCreateBusy=false;closeScenarioCreate();
@@ -1874,7 +2063,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scenarioCreateModal').classList.contains('show'))closeScenarioCreate()});
  async function renameScenario(){const current=settings.scenarios.find(x=>x.id===settings.activeScenarioId);const name=prompt('Rename budget version:',current.name);if(!name||!name.trim())return;current.name=name.trim().slice(0,65);await persistSetting('scenarios',settings.scenarios);refreshScenarios()}
  function salaryInputs(){return Object.fromEntries(salaryFields.map(id=>[id,$(id).value]))}
- function loadSalary(){const values=settings.salaryByScenario?.[settings.activeScenarioId]||{salaryRate:20,salaryHours:80,salaryBonus:0,salaryPeriods:2,salary401kMode:'amount',salary401k:75,salarySocial:6.2,salaryMedicare:1.45,salaryIncomeTax:10.137,salaryOtherTax:0,salaryReimburse:0,salaryMatch:25};for(const id of salaryFields)$(id).value=values[id];renderSalary()}
+ function loadSalary(){const values=settings.salaryByScenario?.[settings.activeScenarioId]||{salaryRate:10,salaryHours:80,salaryBonus:0,salaryPeriods:2,salary401kMode:'amount',salary401k:0,salarySocial:6.2,salaryMedicare:1.45,salaryIncomeTax:10.4568,salaryOtherTax:0,salaryReimburse:0,salaryMatch:0};for(const id of salaryFields)$(id).value=values[id];renderSalary()}
  function calculateSalary(){const n=id=>Math.max(0,Number($(id).value)||0),gross=n('salaryRate')*n('salaryHours')+n('salaryBonus'),contribution=Math.min(gross,$('salary401kMode').value==='percent'?gross*n('salary401k')/100:n('salary401k')),taxable=Math.max(0,gross-contribution),social=gross*n('salarySocial')/100,medicare=gross*n('salaryMedicare')/100,incomeTax=taxable*n('salaryIncomeTax')/100,other=n('salaryOtherTax'),taxes=social+medicare+incomeTax+other,reimbursement=n('salaryReimburse'),net=gross-contribution-taxes+reimbursement,match=contribution*n('salaryMatch')/100;return {gross,contribution,taxable,social,medicare,incomeTax,other,taxes,reimbursement,net,match,monthly:net*n('salaryPeriods')}}
  function annualBonus(){return monthTx().find(t=>t.type==='income'&&t.annualSalaryBonus===true)}
  $('bonusForm').addEventListener('submit',async(event)=>{
@@ -1947,8 +2136,8 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   requireBackupCrypto();
   backupPasswordMode=mode;const creating=mode==='export';$('backupPasswordForm').reset();
   $('backupPasswordTitle').textContent=creating?'Encrypt backup':'Unlock backup';
-  $('backupPasswordHelp').textContent=creating?'Choose a strong password of at least 12 characters. You will need it to restore this file. UAF does not save it.':'Enter the password used when this backup was exported.';
-  $('backupConfirmField').hidden=!creating;$('backupConfirmPassword').required=creating;$('backupPassword').minLength=creating?12:1;
+  $('backupPasswordHelp').textContent=creating?'Choose a strong password of at least 8 characters. You will need it to restore this file. UAF does not save it.':'Enter the password used when this backup was exported.';
+  $('backupConfirmField').hidden=!creating;$('backupConfirmPassword').required=creating;$('backupPassword').minLength=creating?8:1;
   $('backupPasswordSubmit').textContent=creating?'Encrypt and export':'Unlock backup';$('backupPasswordError').hidden=true;
   $('backupPasswordModal').classList.add('show');$('backupPassword').focus();
   return new Promise(resolve=>{backupPasswordResolve=resolve});
@@ -1958,7 +2147,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   const resolve=backupPasswordResolve;backupPasswordResolve=null;const trigger=backupPasswordMode==='export'?'exportBackup':'importBackup';backupPasswordMode='';$('backupPasswordForm').reset();$('backupPasswordModal').classList.remove('show');$(trigger).focus();resolve(password);
  }
  $('backupPasswordForm').addEventListener('submit',e=>{e.preventDefault();const pw=$('backupPassword').value,creating=backupPasswordMode==='export';
-  if(!pw||creating&&(pw.length<12||pw!==$('backupConfirmPassword').value)){$('backupPasswordError').textContent='Use at least 12 characters and make sure both passwords match.';$('backupPasswordError').hidden=false;return}
+  if(!pw||creating&&(pw.length<8||pw!==$('backupConfirmPassword').value)){$('backupPasswordError').textContent='Use at least 8 characters and make sure both passwords match.';$('backupPasswordError').hidden=false;return}
   finishBackupPassword(pw);
  });
  $('backupPasswordClose').addEventListener('click',()=>finishBackupPassword(null));
@@ -1968,7 +2157,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  async function exportBackup(){
   if(backupBusy||!db)return;setBackupBusy(true);
   try{
-   const password=await requestBackupPassword('export');if(password===null)return;
+   requireActiveProfile();const password=await requestBackupPassword('export');if(password===null)return;
    const exportedAt=new Date().toISOString(),payload=structuredCloneSafe({app:'UAF',formatVersion:1,exportedAt,transactions,categories,settings:{...settings,lastBackupExport:exportedAt}});
    const encrypted=await encryptUAFBackup(payload,password);
    downloadBlob(new Blob([JSON.stringify(encrypted,null,2)],{type:'application/json'}),'uaf-encrypted-backup-'+iso(new Date())+'.json');
@@ -1985,19 +2174,21 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    if(!Number.isFinite(Number(parsed.settings.openingBalance)))throw new Error('The backup has invalid settings.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'creditCards')&&!validCreditCardList(parsed.settings.creditCards))throw new Error('The backup contains invalid credit cards.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialSnapshots')&&!validFinancialSnapshotList(parsed.settings.financialSnapshots))throw new Error('The backup contains invalid financial snapshots.');
+   if(Object.prototype.hasOwnProperty.call(parsed.settings,'dtiCustomByScenario')&&!validNamedMap(parsed.settings.dtiCustomByScenario))throw new Error('The backup contains invalid custom debt payments.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'netWorthByScenario')&&!validNetWorthMap(parsed.settings.netWorthByScenario))throw new Error('The backup contains invalid net worth inputs.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'giftCards')&&!validGiftCardList(parsed.settings.giftCards))throw new Error('The backup contains invalid gift cards or rewards.');
    if(Object.prototype.hasOwnProperty.call(parsed.settings,'financialGoals')&&!validGoalList(parsed.settings.financialGoals))throw new Error('The backup contains invalid financial goals.');
    if(parsed.settings.scenarios!==undefined&&(!Array.isArray(parsed.settings.scenarios)||!parsed.settings.scenarios.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&(x.yearCode===undefined||validYearCode(x.yearCode))&&(x.yearSubtitle===undefined||validYearSubtitle(x.yearSubtitle)))||new Set(parsed.settings.scenarios.map(x=>x.id)).size!==parsed.settings.scenarios.length))throw new Error('The backup contains invalid budget versions.');
    if(parsed.settings.retirementByScenario!==undefined&&!validCustomRetirementMap(parsed.settings.retirementByScenario))throw new Error('The backup contains invalid account balances or custom accounts.');
-   if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the data currently stored in this browser?'))return;
+   const active=requireActiveProfile(),restored=restoredProfileSettings(parsed.settings,settings[PROFILE_IDENTITY_KEY]),differentOwner=restored[PROFILE_IDENTITY_KEY].id!==active.id;
+   if(!confirm('Import '+parsed.transactions.length+' transactions and replace ALL the financial data and settings of the current personal profile?'+(differentOwner?' This backup has a different profile ID; its identity will be restored in place of the current one.':' The current profile ID will be retained.')))return;
    const previous={transactions,categories,settings};
-   transactions=parsed.transactions;categories={...structuredCloneSafe(defaultCategories),...parsed.categories};settings=parsed.settings;
+   transactions=parsed.transactions;categories={...structuredCloneSafe(defaultCategories),...parsed.categories};settings=restored;
    if(!settings.customCategoriesOnly)resetLegacyCategories();removeBills2();normalizeStreamingCategory();
    if(!Array.isArray(settings.scenarios)||!settings.scenarios.length)settings.scenarios=[defaultScenario()];
    if(!settings.scenarios.some(x=>x.id===settings.activeScenarioId))settings.activeScenarioId=settings.scenarios[0].id;
    try{await writeAll()}catch(e){transactions=previous.transactions;categories=previous.categories;settings=previous.settings;throw e}
-   comparisonAId='';comparisonBId='';yoySelectedYear='';resetLunch();closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;$('netWorthDetails').open=false;fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
+   comparisonAId='';comparisonBId='';yoySelectedYear='';resetLunch();closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;fillCategories();refreshScenarios();loadSalary();render();alert('UAF backup imported successfully.');
   }finally{setBackupBusy(false)}
  }
  document.querySelectorAll('.type-switch button').forEach(b=>b.addEventListener('click',()=>setType(b.dataset.type)));
@@ -2052,21 +2243,53 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('backupFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await importBackup(file)}catch(err){alert('Backup import failed: '+err.message)}finally{e.target.value=''}});
  $('newCategoryColor').addEventListener('change',previewCategoryColor);
  $('addCategory').addEventListener('click',addCustomCategory);$('newCategory').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomCategory()}});
- $('resetData').addEventListener('click',async()=>{if(confirm('Clear all local transactions, categories, credit cards, gift cards and rewards, financial snapshots, net worth inputs and financial goals? This cannot be undone without a backup.')){transactions=[];categories={};settings={openingBalance:DEFAULT_OPENING_BALANCE,currency:'USD',version:1,customCategoriesOnly:true};try{await writeAll();settings.scenarios=[defaultScenario()];settings.activeScenarioId='default';closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render()}catch(e){alert('Reset failed: '+e.message)}}});
+ $('resetData').addEventListener('click',async()=>{
+  if(!db||backupBusy||!activeProfile())return;
+  if(!confirm('Clear all financial records, budget versions and settings for the current personal profile? Your profile identity and name will be retained. This cannot be undone without a backup.'))return;
+  const previous={transactions,categories,settings},next=clearedProfileSettings(settings);
+  transactions=[];categories={};settings=next;
+  try{await writeAll()}catch(e){transactions=previous.transactions;categories=previous.categories;settings=previous.settings;alert('Reset failed: '+e.message);return}
+  closeGoalEditor();closeGiftCardEditor();worthFormScenario=null;dtiFormScenario=null;$('netWorthDetails').open=false;refreshScenarios();loadSalary();fillCategories();render();
+ });
  window.addEventListener('beforeunload',()=>{if(db)db.close()});
 
  let retirementKind='savings-bppr',retirementEdit=null;
- const retirementLabels={"savings-bppr": "Savings BPPR", "savings-ath": "Savings BPPR ATH", "savings-penfed": "Savings PenFed", "savings-coopaca": "Savings Coopaca", "401k": "401(k)", "ira-bppr": "IRA BPPR", "ira-coopaca": "IRA Coopaca", "cds-penfed": "CDs Penfed"};
+ const legacyRetirementLabels={"savings-bppr": "Savings BPPR", "savings-ath": "Savings BPPR ATH", "savings-penfed": "Savings PenFed", "savings-coopaca": "Savings Coopaca", "401k": "401(k)", "ira-bppr": "IRA BPPR", "ira-coopaca": "IRA Coopaca", "cds-penfed": "CDs Penfed"};
+ const retirementLabels={"savings-bppr":"savings","savings-ath":"savings","savings-penfed":"savings","savings-coopaca":"savings","401k":"401(k)","ira-bppr":"IRA","ira-coopaca":"IRA","cds-penfed":"CD"};
  function retirementBucket(a){if(a.customAccount===true)return 'custom-'+a.kind;const n=String(a.name||'').toLowerCase();if(a.kind==='savings'){if(n.includes('ath'))return 'savings-ath';if(n.includes('penfed'))return 'savings-penfed';if(n.includes('coopaca'))return 'savings-coopaca';return 'savings-bppr'}if(a.kind==='ira')return n.includes('coopaca')?'ira-coopaca':'ira-bppr';if(a.kind==='other')return 'cds-penfed';return a.kind;}
+ const priorRetirementPlaceholders={"savings-bppr":"a-savings","savings-ath":"b-savings","savings-penfed":"c-savings","savings-coopaca":"d-savings","401k":"e-401(k)","ira-bppr":"f-IRA","ira-coopaca":"g-IRA","cds-penfed":"h-CD"};
  const retirementAccounts=()=>Array.isArray(settings.retirementByScenario?.[settings.activeScenarioId])?settings.retirementByScenario[settings.activeScenarioId]:[];
  const customRetirementTypes={'savings':['Savings','savings-bppr'],'401k':['401(k)','401k'],'ira':['IRA','ira-bppr'],'cd':['CD','cds-penfed']};
+ // Keep the original slot IDs and SVGs stable even when a record changes category.
+ const retirementIcons=Object.fromEntries(Object.entries(customRetirementTypes).map(([type,[,slot]])=>[type,document.querySelector('[data-retirement="'+slot+'"] svg').cloneNode(true)]));
+ function validRetirementType(type){return typeof type==='string'&&Object.prototype.hasOwnProperty.call(customRetirementTypes,type)}
+ function retirementDisplayName(a){
+  const slot=retirementBucket(a),old=legacyRetirementLabels[slot],prior=priorRetirementPlaceholders[slot],name=String(a.name||'').trim().toLowerCase();
+  return a.customAccount!==true&&((prior&&name===prior.toLowerCase())||(a.accountType===undefined&&old&&name===old.toLowerCase()))?retirementLabels[slot]:a.name;
+ }
+ function retirementSlotDefaultType(slot){return retirementCategory({kind:slot})}
+ function retirementSlotInfo(slot,accounts){
+  const list=accounts.filter(a=>retirementBucket(a)===slot),types=[...new Set(list.map(retirementCategory).filter(Boolean))];
+  const name=list.length===1?retirementDisplayName(list[0]):retirementLabels[slot];
+  return {list,name:name||retirementLabels[slot],type:types.length===1?types[0]:types.length>1?'mixed':retirementSlotDefaultType(slot),total:list.reduce((n,a)=>n+Number(a.balance),0)};
+ }
+ function renderRetirementSlots(accounts){
+  for(const slot of Object.keys(retirementLabels)){
+   const tile=document.querySelector('[data-retirement="'+slot+'"]'),info=retirementSlotInfo(slot,accounts),iconType=info.type==='mixed'?retirementSlotDefaultType(slot):info.type;
+   if(tile.dataset.accountType!==info.type){tile.querySelector('svg').replaceWith(retirementIcons[iconType].cloneNode(true));tile.dataset.accountType=info.type}
+   tile.querySelector('span').textContent=info.name+(info.list.length>1?' · '+info.list.length+' accounts':'');
+   $('retirement-'+slot).textContent=money(info.total);
+   tile.setAttribute('aria-label',info.name+', '+(info.type==='mixed'?'Multiple account types':customRetirementTypes[info.type][0])+', '+money(info.total)+', manage accounts');
+  }
+ }
  function retirementCategory(a){
   if(a.customAccount===true)return Object.prototype.hasOwnProperty.call(customRetirementTypes,a.kind)?a.kind:null;
+  if(a.accountType!==undefined&&validRetirementType(a.accountType))return a.accountType;
   const bucket=retirementBucket(a);
   return ['savings-bppr','savings-ath','savings-penfed','savings-coopaca'].includes(bucket)?'savings':bucket==='401k'?'401k':['ira-bppr','ira-coopaca'].includes(bucket)?'ira':bucket==='cds-penfed'?'cd':null;
  }
  function validCustomRetirementAccount(a){return !!a&&a.customAccount===true&&typeof a.id==='string'&&a.id.length>0&&typeof a.name==='string'&&a.name.trim().length>0&&a.name.length<=80&&retirementCategory(a)!==null&&typeof a.balance==='number'&&Number.isFinite(a.balance)&&a.balance>=0&&a.balance<=999999999999&&Number.isSafeInteger(Math.round(a.balance*100))}
- function validCustomRetirementMap(map){return !!map&&typeof map==='object'&&!Array.isArray(map)&&Object.values(map).every(rows=>Array.isArray(rows)&&rows.every(a=>a?.customAccount!==true||(validCustomRetirementAccount(a)&&rows.filter(x=>x?.id===a.id).length===1)))}
+ function validCustomRetirementMap(map){return !!map&&typeof map==='object'&&!Array.isArray(map)&&Object.values(map).every(rows=>Array.isArray(rows)&&rows.every(a=>a?.customAccount===true?(validCustomRetirementAccount(a)&&rows.filter(x=>x?.id===a.id).length===1):a?.accountType===undefined||validRetirementType(a.accountType)&&Object.prototype.hasOwnProperty.call(retirementLabels,a.kind)&&typeof a.id==='string'&&a.id.length>0&&typeof a.name==='string'&&a.name.trim().length>0&&a.name.length<=80&&typeof a.balance==='number'&&Number.isFinite(a.balance)&&a.balance>=0&&a.balance<=999999999999&&rows.filter(x=>x?.id===a.id).length===1))}
  function retirementTotals(accounts){const out={savings:0,'401k':0,ira:0,cd:0};for(const a of accounts){const type=retirementCategory(a);if(type!==null)out[type]+=Number(a.balance)}return out}
  // Custom records use an explicit, single category; they never enter the original eight bucket tiles.
  function renderCustomRetirement(accounts){
@@ -2074,7 +2297,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   for(const a of accounts.filter(validCustomRetirementAccount)){
    const [typeLabel,source]=customRetirementTypes[a.kind],tile=document.createElement('button'),label=document.createElement('span'),amount=document.createElement('strong');
    tile.type='button';tile.className='retirement-tile';tile.dataset.customAccount=a.id;tile.dataset.accountType=a.kind;tile.setAttribute('aria-label',a.name+', '+typeLabel+', '+money(a.balance)+', edit account');
-   tile.append(grid.querySelector('[data-retirement="'+source+'"] svg').cloneNode(true));label.textContent=a.name;amount.textContent=money(a.balance);tile.append(label,amount);grid.append(tile);
+   tile.append(retirementIcons[a.kind].cloneNode(true));label.textContent=a.name;amount.textContent=money(a.balance);tile.append(label,amount);grid.append(tile);
   }
  }
  let customRetirementEdit=null,customRetirementBusy=false,customRetirementScenario=null;
@@ -2112,13 +2335,23 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   let saved=false;setCustomRetirementBusy(true);try{saved=await saveRetirement(retirementAccounts().filter(a=>!(a.customAccount===true&&a.id===customRetirementEdit)))}finally{setCustomRetirementBusy(false)}
   if(saved)closeCustomRetirement();
  });
- function renderRetirement(){updateRunway();const accounts=retirementAccounts(),{savings,cd:cds,'401k':k,ira}=retirementTotals(accounts);$('retirementSavings').textContent=money(savings+cds);$('retirementPension').textContent=money(k+ira);$('accumulatedBalanceTotal').textContent=money(savings+cds+k+ira);renderAllocation('balanceAllocation','Balance allocation',[['Savings accounts',savings,'savings'],['Certificates of Deposit',cds,'cd'],['401(k)',k,'401k'],['IRAs',ira,'ira']],savings+cds+k+ira,'Total balance',{amounts:true});for(const k of Object.keys(retirementLabels))$('retirement-'+k).textContent=money(accounts.filter(a=>retirementBucket(a)===k).reduce((n,a)=>n+Number(a.balance),0));renderCustomRetirement(accounts);renderNetWorth(savings+cds+k+ira);if(!$('retirementModal').classList.contains('show'))return;const list=accounts.filter(a=>retirementBucket(a)===retirementKind);$('retirementTotal').textContent=money(list.reduce((n,a)=>n+Number(a.balance),0));$('retirementList').replaceChildren();for(const a of list){const row=document.createElement('div');row.className='retirement-account';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=a.name;const amount=document.createElement('div');amount.textContent=money(a.balance);info.append(name,amount);const actions=document.createElement('div');for(const action of ['Edit','Delete']){const b=document.createElement('button');b.type='button';b.textContent=action;b.addEventListener('click',async()=>{if(action==='Edit'){retirementEdit=a.id;$('retirementName').value=a.name;$('retirementBalance').value=a.balance;$('retirementFormTitle').textContent='Edit account';$('retirementCancel').hidden=false;$('retirementName').focus()}else if(confirm('Delete this account?')){await saveRetirement(retirementAccounts().filter(x=>x.id!==a.id));resetRetirementForm()}});actions.append(b)}row.append(info,actions);$('retirementList').append(row)}if(!list.length)$('retirementList').textContent='No accounts yet.';}
- function resetRetirementForm(){retirementEdit=null;$('retirementForm').reset();$('retirementName').value=retirementLabels[retirementKind];$('retirementFormTitle').textContent='Add account';$('retirementCancel').hidden=true;}
+ function renderRetirement(){renderNetWorth();updateRunway();const accounts=retirementAccounts(),{savings,cd:cds,'401k':k,ira}=retirementTotals(accounts);$('retirementSavings').textContent=money(savings+cds);$('retirementPension').textContent=money(k+ira);$('accumulatedBalanceTotal').textContent=money(savings+cds+k+ira);renderAllocation('balanceAllocation','Balance allocation',[['Savings accounts',savings,'savings'],['Certificates of Deposit',cds,'cd'],['401(k)',k,'401k'],['IRAs',ira,'ira']],savings+cds+k+ira,'Total balance',{amounts:true});renderRetirementSlots(accounts);renderCustomRetirement(accounts);if(!$('retirementModal').classList.contains('show'))return;const info=retirementSlotInfo(retirementKind,accounts),list=info.list;$('retirementTitle').textContent=info.name;$('retirementTotal').textContent=money(info.total);$('retirementList').replaceChildren();for(const a of list){const row=document.createElement('div');row.className='retirement-account';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=retirementDisplayName(a);const amount=document.createElement('div');amount.textContent=money(a.balance)+' · '+(customRetirementTypes[retirementCategory(a)]?.[0]||'Account');info.append(name,amount);const actions=document.createElement('div');for(const action of ['Edit','Delete']){const b=document.createElement('button');b.type='button';b.textContent=action;b.addEventListener('click',async()=>{if(action==='Edit'){editRetirementAccount(a)}else if(confirm('Delete this account?')){await saveRetirement(retirementAccounts().filter(x=>x.id!==a.id));resetRetirementForm()}});actions.append(b)}row.append(info,actions);$('retirementList').append(row)}if(!list.length)$('retirementList').textContent='No accounts yet.';}
+ function editRetirementAccount(a,focus=true){retirementEdit=a.id;$('retirementName').value=retirementDisplayName(a);$('retirementBalance').value=String(a.balance);$('retirementType').value=retirementCategory(a)||retirementSlotDefaultType(retirementKind);$('retirementFormTitle').textContent='Edit account';$('retirementCancel').hidden=false;if(focus)$('retirementName').focus()}
+ function resetRetirementForm(){retirementEdit=null;$('retirementForm').reset();$('retirementName').value=retirementLabels[retirementKind];$('retirementType').value=retirementSlotDefaultType(retirementKind);$('retirementFormTitle').textContent='Add account';$('retirementCancel').hidden=true;}
  async function saveRetirement(accounts){const next={...settings.retirementByScenario,[settings.activeScenarioId]:accounts};try{await putRecord('settings',{key:'retirementByScenario',value:next});settings.retirementByScenario=next;renderRetirement();return true}catch(e){alert('Could not save account: '+e.message);return false}}
- document.querySelectorAll('[data-retirement]').forEach(b=>b.addEventListener('click',()=>{retirementKind=b.dataset.retirement;$('retirementTitle').textContent=retirementLabels[retirementKind];resetRetirementForm();$('retirementModal').classList.add('show');renderRetirement();$('retirementClose').focus()}));
+ document.querySelectorAll('[data-retirement]').forEach(b=>b.addEventListener('click',()=>{retirementKind=b.dataset.retirement;$('retirementTitle').textContent=retirementLabels[retirementKind];resetRetirementForm();$('retirementModal').classList.add('show');renderRetirement();const list=retirementSlotInfo(retirementKind,retirementAccounts()).list;if(list.length===1)editRetirementAccount(list[0],false);$('retirementClose').focus()}));
  function closeRetirement(){$('retirementModal').classList.remove('show');document.querySelector('[data-retirement="'+retirementKind+'"]').focus()}
  $('retirementClose').addEventListener('click',closeRetirement);$('retirementModal').addEventListener('click',e=>{if(e.target===$('retirementModal'))closeRetirement()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('retirementModal').classList.contains('show'))closeRetirement()});$('retirementCancel').addEventListener('click',resetRetirementForm);
- $('retirementForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('retirementName').value.trim(),balance=Number($('retirementBalance').value);if(!name||!Number.isFinite(balance)||balance<0)return;const account={id:retirementEdit||globalThis.crypto?.randomUUID?.()||'account-'+Date.now(),kind:retirementKind,name,balance:Math.round(balance*100)/100};if(await saveRetirement([...retirementAccounts().filter(a=>a.id!==account.id),account]))resetRetirementForm()});
+ let retirementSaveBusy=false;
+ $('retirementForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db||retirementSaveBusy)return;
+  const name=$('retirementName').value.trim(),raw=$('retirementBalance').value.trim(),balance=Number(raw),accountType=$('retirementType').value,existing=retirementAccounts(),previous=retirementEdit?existing.find(a=>a.id===retirementEdit&&retirementBucket(a)===retirementKind):null;
+  if(!name||name.length>80||!raw||!Number.isFinite(balance)||balance<0||balance>999999999999||!validRetirementType(accountType)||retirementEdit&&!previous)return;
+  const account={...previous,id:retirementEdit||globalThis.crypto?.randomUUID?.()||'account-'+Date.now(),kind:retirementKind,accountType,name,balance:Math.round(balance*100)/100};
+  const next=previous?existing.map(a=>a.id===account.id?account:a):[...existing,account];
+  retirementSaveBusy=true;$('retirementSave').disabled=true;
+  try{if(await saveRetirement(next))editRetirementAccount(account,false)}finally{retirementSaveBusy=false;$('retirementSave').disabled=false}
+ });
 
  let lunchEdit=null;
  function lunchItems(){const a=settings.lunchByScenario?.[settings.activeScenarioId];return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&['Lunch','Coffee'].includes(x.type)&&Number.isFinite(x.price)&&x.price>=0&&Number.isFinite(x.visits)&&x.visits>=0):[]}
@@ -2264,10 +2497,12 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const snapshotMaxCents=99999999999;
  let snapshotEditingId=null,snapshotBusy=false,snapshotReturnFocus=null,yoySelectedYear='',snapshotFeedbackTimer=null;
  function validSnapshotDate(date){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'1900-01-01'||date>'9999-12-31')return false;const d=new Date(date+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===date}
- function validFinancialSnapshot(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&validSnapshotDate(x.date)&&snapshotFields.every(([key])=>Number.isSafeInteger(x[key])&&x[key]>=0&&x[key]<=snapshotMaxCents)}
+ function snapshotIsTotalOnly(x){return x.totalCents!==undefined}
+ function validFinancialSnapshot(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&validSnapshotDate(x.date)&&(snapshotIsTotalOnly(x)?Number.isSafeInteger(x.totalCents)&&x.totalCents>=0&&x.totalCents<=snapshotMaxCents*4&&snapshotFields.every(([key])=>x[key]===undefined):snapshotFields.every(([key])=>Number.isSafeInteger(x[key])&&x[key]>=0&&x[key]<=snapshotMaxCents))}
+
  function validFinancialSnapshotList(x){return Array.isArray(x)&&x.every(validFinancialSnapshot)&&new Set(x.map(r=>r.id)).size===x.length&&new Set(x.map(r=>r.date)).size===x.length}
  function financialSnapshots(){return validFinancialSnapshotList(settings.financialSnapshots)?settings.financialSnapshots:[]}
- function snapshotTotalCents(x){return snapshotFields.reduce((n,[key])=>n+x[key],0)}
+ function snapshotTotalCents(x){return snapshotIsTotalOnly(x)?x.totalCents:snapshotFields.reduce((n,[key])=>n+x[key],0)}
  function snapshotYear(x){return x.date.slice(0,4)}
  function annualFinancialSnapshots(records){const map=new Map();for(const r of records){const y=snapshotYear(r),old=map.get(y);if(!old||r.date>old.date)map.set(y,r)}return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date))}
  function financialGrowth(prior,current){const a=snapshotTotalCents(prior),b=snapshotTotalCents(current);return {prior:a,current:b,delta:b-a,rate:a>0?(b-a)/a*100:null}}
@@ -2292,14 +2527,15 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('snapshotCount').textContent=records.length+' '+(records.length===1?'snapshot':'snapshots');
   $('snapshotLatestTotal').textContent=has?money(snapshotTotalCents(latest)/100):'—';
   $('snapshotLatestDate').textContent=has?'Last recorded: '+snapshotDateLabel(latest.date):'No recorded balances yet.';
-  $('snapshotList').innerHTML=has?records.map(r=>'<div class="snapshot-record"><div><small>'+escapeHtml(snapshotDateLabel(r.date))+'</small><strong>'+money(snapshotTotalCents(r)/100)+'</strong></div><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit snapshot '+escapeHtml(r.date)+'">Edit</button></div>').join(''):'<p class="subtle">No saved snapshots.</p>';
+  $('annualSnapshotList').innerHTML=has?annual.slice().reverse().map(r=>'<div class="snapshot-record"><div><b>'+snapshotYear(r)+'</b><small>'+escapeHtml(snapshotDateLabel(r.date))+' · '+(snapshotIsTotalOnly(r)?'Total only':'Detailed')+'</small></div><strong>'+money(snapshotTotalCents(r)/100)+'</strong><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit balance for '+snapshotYear(r)+'">Edit</button></div>').join(''):'<p class="subtle">No annual balances yet.</p>';
+  $('snapshotList').innerHTML=has?records.map(r=>'<div class="snapshot-record"><div><small>'+escapeHtml(snapshotDateLabel(r.date))+' · '+(snapshotIsTotalOnly(r)?'Total only':'Detailed')+'</small><strong>'+money(snapshotTotalCents(r)/100)+'</strong></div><button type="button" data-snapshot-edit="'+escapeHtml(r.id)+'" aria-label="Edit snapshot '+escapeHtml(r.date)+'">Edit</button></div>').join(''):'<p class="subtle">No saved snapshots.</p>';
   $('multiYearEmpty').hidden=has;$('multiYearEmptyNote').hidden=has;$('multiYearContent').hidden=!has;
   if(has){
    $('multiYearLatest').textContent=money(snapshotTotalCents(last)/100);
    $('multiYearDate').textContent='Recorded '+snapshotDateLabel(last.date);
    const change=$('multiYearChange');
    if(annual.length>=2){const g=financialGrowth(first,last);change.className='growth-change '+growthClass(g.delta);change.textContent=snapshotRate(g.rate)+(g.rate===null?' (zero baseline)':'')+' · '+snapshotMoneyDelta(g.delta)+' since '+snapshotYear(first)}
-   else{change.className='growth-change growth-neutral';change.textContent='Add a snapshot in another year to measure multi-year growth.'}
+   else{change.className='growth-change growth-neutral';change.textContent='Add another year in Annual Balance History to measure multi-year growth.'}
    $('multiYearChart').innerHTML=growthChartMarkup(annual);
   }else{$('multiYearChart').replaceChildren();$('multiYearChange').textContent=''}
   renderFinancialYOY(annual);
@@ -2321,7 +2557,8 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('yoyPriorDate').textContent=snapshotDateLabel(prior.date);$('yoyCurrentDate').textContent=snapshotDateLabel(current.date);
   $('yoyPriorBar').style.width=(max?g.prior/max*100:0)+'%';$('yoyCurrentBar').style.width=(max?g.current/max*100:0)+'%';
   $('yoyGrowthNote').textContent='Latest recorded balance in each calendar year; not necessarily year-end.'+(g.rate===null?' Growth rate is unavailable because the prior balance is zero.':'');
-  const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+money(a/100)+'</td><td>'+money(b/100)+'</td><td class="'+growthClass(b-a)+'">'+snapshotMoneyDelta(b-a)+'</td></tr>';
+  const row=(label,a,b)=>{const known=Number.isSafeInteger(a)&&Number.isSafeInteger(b);return '<tr><th scope="row">'+label+'</th><td>'+(Number.isSafeInteger(a)?money(a/100):'—')+'</td><td>'+(Number.isSafeInteger(b)?money(b/100):'—')+'</td><td class="'+(known?growthClass(b-a):'growth-neutral')+'">'+(known?snapshotMoneyDelta(b-a):'—')+'</td></tr>'};
+  if(snapshotIsTotalOnly(prior)||snapshotIsTotalOnly(current))$('yoyGrowthNote').textContent+=' Account breakdown unavailable for total-only records.';
   $('yoyBreakdownRows').innerHTML=snapshotFields.map(([key,,label])=>row(label,prior[key],current[key])).join('')+row('Total',g.prior,g.current);
  }
  function currentSnapshotAmounts(){
@@ -2333,7 +2570,20 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   if(Object.values(sums).some(n=>!Number.isSafeInteger(n)||n>snapshotMaxCents))throw new Error('A combined account balance exceeds the supported snapshot limit.');
   return sums;
  }
- function financialSnapshotFormAmounts(){const out={};for(const [key,id] of snapshotFields){const raw=$(id).value.trim(),value=Number(raw);if(!raw||!Number.isFinite(value)||value<0||value>snapshotMaxCents/100)return null;out[key]=Math.round(value*100)}return out}
+ function snapshotInputCents(raw,max){const value=Number(raw);return raw.trim()&&Number.isFinite(value)&&value>=0&&value<=max/100?Math.round(value*100):null}
+ function financialSnapshotFormAmounts(){
+  if(!$('snapshotBreakdown').checked){const totalCents=snapshotInputCents($('snapshotHistoricalTotal').value,snapshotMaxCents*4);return totalCents===null?null:{totalCents}}
+  const out={};for(const [key,id] of snapshotFields){const cents=snapshotInputCents($(id).value,snapshotMaxCents);if(cents===null)return null;out[key]=cents}return out;
+ }
+ function setSnapshotBreakdown(detailed){
+  $('snapshotBreakdown').checked=detailed;$('snapshotTotalField').hidden=detailed;$('snapshotHistoricalTotal').disabled=detailed;
+  $('snapshotCategoryFields').hidden=!detailed;for(const [,id] of snapshotFields)$(id).disabled=!detailed;
+  updateSnapshotFormTotal();
+ }
+ function defaultHistoricalDate(year,today){return year===today.slice(0,4)?today:year+'-12-31'}
+ function suggestedHistoricalYear(records,today){const years=new Set(records.map(snapshotYear));for(let y=Number(today.slice(0,4))-1;y>=1900;y--)if(!years.has(String(y)))return String(y);return today.slice(0,4)}
+ function prepareSnapshotYear(date,today){const end=Number(today.slice(0,4));$('snapshotYear').replaceChildren();for(let y=end;y>=1900;y--)$('snapshotYear').add(new Option(String(y),String(y)));$('snapshotYear').value=date.slice(0,4)}
+
  function updateSnapshotFormTotal(){const values=financialSnapshotFormAmounts();$('snapshotFormTotal').textContent=values?money(snapshotTotalCents(values)/100):'—'}
  function snapshotError(message){$('snapshotFormError').textContent=message;$('snapshotFormError').hidden=!message}
  function openFinancialSnapshot(id=null,capture=false,trigger=null){
@@ -2347,14 +2597,20 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
    try{amounts=currentSnapshotAmounts()}catch(err){alert(err.message);return}
   }
   snapshotEditingId=record?record.id:null;snapshotReturnFocus=trigger||document.activeElement;
-  $('financialSnapshotForm').reset();$('snapshotModalTitle').textContent=record?'Edit financial snapshot':'Add financial snapshot';
-  $('snapshotDate').max=today;$('snapshotDate').value=record?record.date:today;
-  for(const [key,field] of snapshotFields)$(field).value=((capture?amounts[key]:record?record[key]:0)/100).toFixed(2);
+  $('financialSnapshotForm').reset();$('snapshotModalTitle').textContent=record?'Edit balance record':capture?'Capture current balances':'Add historical year';
+  const date=record?record.date:capture?today:defaultHistoricalDate(suggestedHistoricalYear(records,today),today);
+  $('snapshotDate').max=today;$('snapshotDate').value=date;prepareSnapshotYear(date,today);
+  $('snapshotYearField').hidden=capture;$('snapshotDateHelp').hidden=capture;
+  const detailed=capture||!!record&&!snapshotIsTotalOnly(record);
+  $('snapshotHistoricalTotal').value=record?(snapshotTotalCents(record)/100).toFixed(2):'';
+  for(const [key,field] of snapshotFields)$(field).value=detailed?((capture?amounts[key]:record[key])/100).toFixed(2):record?'':'0.00';
+  // Existing detailed snapshots cannot accidentally be reduced to a total-only record.
+  $('snapshotBreakdown').disabled=detailed;setSnapshotBreakdown(detailed);
   $('snapshotCaptureNote').hidden=!capture;
   if(capture){const source=settings.scenarios?.find(x=>x.id===settings.activeScenarioId)?.name||'Active budget';$('snapshotCaptureNote').textContent='Prefilled from '+source+'. Review these amounts and save only actual balances. '+(retirementAccounts().length?'The snapshot will remain independent of later changes.':'No saved accounts in this version; enter your actual balances.')}
   $('snapshotDelete').hidden=!record;snapshotError('');updateSnapshotFormTotal();$('financialSnapshotModal').classList.add('show');$('snapshotModalClose').focus();
  }
- function closeFinancialSnapshot(){if(snapshotBusy)return;$('financialSnapshotModal').classList.remove('show');const fallback=$('addFinancialSnapshot'),focus=snapshotReturnFocus;snapshotEditingId=null;snapshotReturnFocus=null;if(focus&&focus.isConnected)focus.focus();else fallback.focus()}
+ function closeFinancialSnapshot(){if(snapshotBusy)return;$('financialSnapshotModal').classList.remove('show');const fallback=$('addFinancialSnapshot'),focus=snapshotReturnFocus;snapshotEditingId=null;snapshotReturnFocus=null;if(focus&&focus.isConnected)focus.focus();else if(!fallback.closest('[hidden]'))fallback.focus()}
  async function saveFinancialSnapshotList(next){
   if(!validFinancialSnapshotList(next))throw new Error('Invalid or duplicate snapshot.');
   snapshotBusy=true;for(const id of ['snapshotSave','snapshotDelete','snapshotModalClose'])$(id).disabled=true;
@@ -2366,7 +2622,11 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  $('addFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,false,$('addFinancialSnapshot')));
  $('captureFinancialSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureFinancialSnapshot')));
  $('captureAccumulatedSnapshot').addEventListener('click',()=>openFinancialSnapshot(null,true,$('captureAccumulatedSnapshot')));
- $('snapshotList').addEventListener('click',e=>{const b=e.target.closest('[data-snapshot-edit]');if(b)openFinancialSnapshot(b.dataset.snapshotEdit,false,b)});
+ for(const list of ['snapshotList','annualSnapshotList'])$(list).addEventListener('click',e=>{const b=e.target.closest('[data-snapshot-edit]');if(b)openFinancialSnapshot(b.dataset.snapshotEdit,false,b)});
+ $('snapshotYear').addEventListener('change',()=>{$('snapshotDate').value=defaultHistoricalDate($('snapshotYear').value,iso(new Date()))});
+ $('snapshotDate').addEventListener('change',()=>{$('snapshotYear').value=$('snapshotDate').value.slice(0,4)});
+ $('snapshotBreakdown').addEventListener('change',()=>setSnapshotBreakdown($('snapshotBreakdown').checked));
+ $('snapshotHistoricalTotal').addEventListener('input',updateSnapshotFormTotal);
  $('snapshotModalClose').addEventListener('click',closeFinancialSnapshot);$('financialSnapshotModal').addEventListener('click',e=>{if(e.target===$('financialSnapshotModal'))closeFinancialSnapshot()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('financialSnapshotModal').classList.contains('show'))closeFinancialSnapshot()});
  for(const [,id] of snapshotFields)$(id).addEventListener('input',updateSnapshotFormTotal);
@@ -2377,7 +2637,7 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   if(records.some(r=>r.date===date&&r.id!==snapshotEditingId)){snapshotError('A snapshot already exists for this date. Edit that saved record instead.');return}
   const id=snapshotEditingId||globalThis.crypto?.randomUUID?.()||'snapshot-'+Date.now()+'-'+Math.random().toString(36).slice(2),record={id,date,...amounts};
   const next=snapshotEditingId?records.map(r=>r.id===id?record:r):[...records,record];
-  if(await saveFinancialSnapshotList(next)){if(!yoySelectedYear||snapshotYear(record)>yoySelectedYear){yoySelectedYear=snapshotYear(record);renderFinancialYOY()}$('snapshotHistory').open=true;if(snapshotReturnFocus===$('captureAccumulatedSnapshot')){const status=$('snapshotCaptureStatus');status.textContent='Snapshot saved · '+snapshotDateLabel(record.date);status.hidden=false;clearTimeout(snapshotFeedbackTimer);snapshotFeedbackTimer=setTimeout(()=>{status.hidden=true},7000)}closeFinancialSnapshot()}
+  if(await saveFinancialSnapshotList(next)){if(!yoySelectedYear||snapshotYear(record)>yoySelectedYear){yoySelectedYear=snapshotYear(record);renderFinancialYOY()}if(snapshotReturnFocus===$('captureAccumulatedSnapshot')){const status=$('snapshotCaptureStatus');status.textContent='Snapshot saved · '+snapshotDateLabel(record.date);status.hidden=false;clearTimeout(snapshotFeedbackTimer);snapshotFeedbackTimer=setTimeout(()=>{status.hidden=true},7000)}closeFinancialSnapshot()}
  });
  $('snapshotDelete').addEventListener('click',async()=>{if(snapshotBusy||!snapshotEditingId||!confirm('Delete this historical financial snapshot?'))return;if(await saveFinancialSnapshotList(financialSnapshots().filter(r=>r.id!==snapshotEditingId)))closeFinancialSnapshot()});
  // UAF financial indicators: educational, app-defined bands; preserve baseline formulas.
@@ -2417,7 +2677,36 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
  const wealthMaxCents=1000000000000;
  function validWealthCents(n){return Number.isSafeInteger(n)&&n>=0&&n<=wealthMaxCents}
  function readWealthCents(raw){const v=Number(raw);return String(raw).trim()&&Number.isFinite(v)&&v>=0&&v<=wealthMaxCents/100?Math.round(v*100):null}
- function validNetWorthEntry(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&validWealthCents(x.other)&&validWealthCents(x.debt)}
+ function namedTotal(rows){return rows.reduce((total,row)=>total+row.cents,0)}
+ function validNamedRecords(rows){return Array.isArray(rows)&&rows.every(r=>r&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=80&&validWealthCents(r.cents))&&validWealthCents(namedTotal(rows))}
+ function validNamedMap(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&validNamedRecords(x[k]))}
+ function validNetWorthEntry(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&validWealthCents(x.other)&&validWealthCents(x.debt)&&(x.assets===undefined||validNamedRecords(x.assets)&&namedTotal(x.assets)===x.other)&&(x.liabilities===undefined||validNamedRecords(x.liabilities)&&namedTotal(x.liabilities)===x.debt)}
+ function worthRecords(entry,key,totalKey,name){return entry?(entry[key]??(entry[totalKey]>0?[{name,cents:entry[totalKey]}]:[])):[]}
+ function appendNamedRow(id,record=null){
+  const row=document.createElement('div');row.className='named-record-row';
+  row.innerHTML='<label>Name<input class="named-name" maxlength="80" required placeholder="Name"></label><label>Amount ($)<input class="named-amount" type="number" inputmode="decimal" min="0" max="10000000000" step="0.01" required placeholder="0.00"></label><button class="wealth-add" type="button" aria-label="Remove record" title="Remove record">×</button>';
+  if(record){row.querySelector('.named-name').value=record.name;row.querySelector('.named-amount').value=(record.cents/100).toFixed(2)}
+  row.querySelector('button').addEventListener('click',()=>row.remove());$(id).append(row);
+  return row;
+ }
+ function showNamedRows(id,records){$(id).replaceChildren();records.forEach(r=>appendNamedRow(id,r))}
+ function readNamedRows(id,skipBlank=false){
+  const rows=[];
+  for(const row of $(id).children){
+   const name=row.querySelector('.named-name'),amount=row.querySelector('.named-amount');
+   if(skipBlank&&!name.value.trim()&&!amount.value.trim()&&!amount.validity?.badInput)continue;
+   if(!name.reportValidity()||!amount.reportValidity())return null;
+   const cents=readWealthCents(amount.value);
+   if(!name.value.trim()||cents===null)return null;
+   rows.push({name:name.value.trim(),cents});
+  }
+  return validNamedRecords(rows)?rows:null;
+ }
+ document.querySelectorAll('[data-add-named]').forEach(b=>b.addEventListener('click',()=>appendNamedRow(b.dataset.addNamed).querySelector('input').focus()));
+ function renderWorthRecords(entry,tracked){
+  const groups=[['Other assets',worthRecords(entry,'assets','other','Other assets (existing)')],['Outstanding liabilities',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)')]];
+  $('netWorthRecords').innerHTML='<h3>Automatically tracked assets</h3><div class="record-line"><span>Savings &amp; retirement balances</span><strong>'+(tracked===null?'—':money(tracked/100))+'</strong></div>'+groups.map(([label,rows])=>'<h3>'+label+'</h3>'+(rows.map(r=>'<div class="record-line"><span>'+escapeHtml(r.name)+'</span><strong>'+money(r.cents/100)+'</strong></div>').join('')||'<div>'+ (entry||label==='Other assets'?'None recorded':'Not confirmed') +'</div>')).join('');
+ }
  function validNetWorthMap(x){return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','prototype','constructor'].includes(k)&&validNetWorthEntry(x[k]))}
  function netWorthEntry(){const x=settings.netWorthByScenario?.[settings.activeScenarioId];return validNetWorthEntry(x)?x:null}
  function worthRating(assets,debt){if(!Number.isFinite(assets)||!Number.isFinite(debt)||assets<0||debt<0||assets===0&&debt===0)return 'unrated';if(debt>assets)return 'bad';const equity=(assets-debt)/assets*100;return equity>=50?'excellent':equity>=25?'good':'fair'}
@@ -2433,34 +2722,74 @@ if(window.navigator.standalone===true)document.documentElement.classList.add('ua
   $('netWorthSavingsRate').textContent=Number.isFinite(rate)?rate.toFixed(1)+'%':'—';
   $('netWorthSavingsRate').setAttribute('aria-label',Number.isFinite(rate)?'Savings rate '+rate.toFixed(1)+' percent':'Savings rate unavailable; save a salary statement');
  }
- function renderNetWorth(tracked){
+ // Net worth uses exactly the account classifications feeding Total accumulated
+ // balance. Sum stored balances in cents; never include contributions or limits.
+ function trackedNetWorthCents(){
+  let total=0;
+  for(const account of retirementAccounts()){
+   if(!['savings','401k','ira','cd'].includes(retirementCategory(account)))continue;
+   const balance=Number(account.balance),cents=Math.round(balance*100);
+   if(!Number.isFinite(balance)||balance<0||!Number.isSafeInteger(cents))return null;
+   total+=cents;if(!Number.isSafeInteger(total))return null;
+  }
+  return total;
+ }
+ function netWorthState(){
+  const tracked=trackedNetWorthCents(),raw=settings.netWorthByScenario?.[settings.activeScenarioId],entry=netWorthEntry(),invalid=raw!==undefined&&!entry;
+  const assets=tracked===null?null:tracked+(entry?.other||0),debt=entry?entry.debt:null;
+  const validAssets=assets!==null&&Number.isSafeInteger(assets),provisional=validAssets&&!entry&&!invalid;
+  const total=validAssets&&!invalid?assets-(debt??0):null;
+  const validTotal=total!==null&&Number.isSafeInteger(total);
+  return {tracked,entry,invalid,assets:validAssets?assets:null,debt,total:validTotal?total:null,provisional};
+ }
+ function netWorthFormError(message=''){const el=$('netWorthFormError');el.textContent=message;el.hidden=!message}
+ function renderNetWorth(){
+  // Paint the actual Net Worth output directly; presentation elsewhere cannot
+  // prevent a successful save from updating it.
+  const {tracked,entry,invalid,assets,debt,total,provisional}=netWorthState();
+  $('netWorthAssets').textContent=assets===null?'—':money(assets/100)+(invalid?' tracked':'');
+  $('netWorthDebts').textContent=debt===null?'—':money(debt/100);
+  $('netWorthTotal').textContent=total===null?'—':money(total/100);$('netWorthTotal').dataset.negative=String(total!==null&&total<0);
+  const denom=total!==null?assets+(debt??0):0;
+  $('netWorthAssetBar').style.width=(denom?assets/denom*100:0)+'%';$('netWorthDebtBar').style.width=(denom?(debt??0)/denom*100:0)+'%';
+  const rating=total!==null&&entry?worthRating(assets,debt):'unrated';
+  healthText('netWorthHealth',rating,invalid?'Not rated · review saved net worth inputs':assets===null?'Not rated · review saved account balances':provisional?'Provisional · confirm liabilities (or none)':rating==='unrated'?'Not rated · no assets or debts recorded':healthNames[rating]+' · '+(assets>0?(total/assets*100).toFixed(1)+'% equity':'liabilities exceed assets'));
+  renderWorthRecords(entry,tracked);
+  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;showNamedRows('netWorthOtherRows',worthRecords(entry,'assets','other','Other assets (existing)'));showNamedRows('netWorthDebtRows',worthRecords(entry,'liabilities','debt','Outstanding liabilities (existing)'));netWorthFormError()}
   renderNetWorthSavingsRate();
-  const entry=netWorthEntry(),valid=Number.isFinite(tracked)&&tracked>=0&&Number.isSafeInteger(Math.round(tracked*100))&&retirementAccounts().every(a=>Number.isFinite(Number(a.balance))&&Number(a.balance)>=0),known=valid?Math.round(tracked*100):0;
-  const assets=entry&&valid?known+entry.other:null,debt=entry?entry.debt:null,has=assets!==null&&Number.isSafeInteger(assets);
-  $('netWorthAssets').textContent=has?money(assets/100):valid?money(known/100)+' tracked':'—';$('netWorthDebts').textContent=debt!==null?money(debt/100):'—';
-  $('netWorthTotal').textContent=has?money((assets-debt)/100):'—';$('netWorthTotal').dataset.negative=String(has&&assets<debt);
-  const denom=has?assets+debt:0;$('netWorthAssetBar').style.width=(denom?assets/denom*100:0)+'%';$('netWorthDebtBar').style.width=(denom?debt/denom*100:0)+'%';
-  const rating=has?worthRating(assets,debt):'unrated';
-  healthText('netWorthHealth',rating,rating==='unrated'?(!valid?'Not rated · review saved account balances':entry?'Not rated · no assets or debts recorded':'Not rated · confirm other assets and debts'):healthNames[rating]+' · '+(assets>0?((assets-debt)/assets*100).toFixed(1)+'% equity':'liabilities exceed assets'));
-  if(worthFormScenario!==settings.activeScenarioId||worthFormEntry!==entry){worthFormScenario=settings.activeScenarioId;worthFormEntry=entry;$('netWorthOther').value=entry?(entry.other/100).toFixed(2):'';$('netWorthLiability').value=entry?(entry.debt/100).toFixed(2):''}
  }
  $('netWorthForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!db||worthBusy)return;
-  const other=readWealthCents($('netWorthOther').value),debt=readWealthCents($('netWorthLiability').value);if(other===null||debt===null){alert('Enter valid non-negative amounts, including zero if none.');return}
-  const scenario=settings.activeScenarioId,next={...settings.netWorthByScenario,[scenario]:{other,debt}};
-  if(!validNetWorthMap(next))return;
+  netWorthFormError();
+  const assets=readNamedRows('netWorthOtherRows',true),liabilities=readNamedRows('netWorthDebtRows',true);
+  if(!assets||!liabilities){netWorthFormError('Complete each entered record with a name and valid non-negative amount, or remove it. Other assets may be left empty.');return}
+  const other=namedTotal(assets),debt=namedTotal(liabilities),scenario=settings.activeScenarioId,next={...settings.netWorthByScenario,[scenario]:{other,debt,assets,liabilities}};
+  if(!validNetWorthMap(next)){netWorthFormError('Could not save these inputs. Review the amounts and saved net worth records for your budget versions.');return}
   worthBusy=true;$('netWorthSave').disabled=true;
-  try{await putRecord('settings',{key:'netWorthByScenario',value:next});settings.netWorthByScenario=next;renderRetirement();$('netWorthDetails').open=false}catch(err){alert('Could not save net worth: '+err.message)}finally{worthBusy=false;$('netWorthSave').disabled=false}
+  try{
+   await putRecord('settings',{key:'netWorthByScenario',value:next});
+   settings.netWorthByScenario=next;
+   renderNetWorth();
+   $('netWorthDetails').open=false;
+  }catch(err){netWorthFormError('Could not update net worth: '+err.message)}
+  finally{worthBusy=false;$('netWorthSave').disabled=false}
  });
  // Shared manually tracked goals: never treated as additional assets or expenses.
  function validGoal(x){return !!x&&typeof x.id==='string'&&x.id.length>0&&typeof x.name==='string'&&x.name.trim().length>0&&x.name.length<=80&&validWealthCents(x.target)&&x.target>0&&validWealthCents(x.saved)&&typeof x.color==='string'&&/^#[0-9a-f]{6}$/i.test(x.color)}
  function validGoalList(x){return Array.isArray(x)&&x.every(validGoal)&&new Set(x.map(g=>g.id)).size===x.length}
  function financialGoals(){return validGoalList(settings.financialGoals)?settings.financialGoals:[]}
  let goalEditId=null,goalBusy=false;
+ function goalPreviewMarkup(goals){
+  return goals.map(g=>{
+   const progress=Math.min(100,Math.max(0,g.saved/g.target*100)),label=progress>=100?100:Math.min(99.9,Math.round(progress*10)/10),color=escapeHtml(g.color);
+   return '<div class="goal-preview-item"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="'+color+'" stroke-width="3.5" opacity=".18"/>'+(progress>0?'<circle cx="12" cy="12" r="9" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="'+progress+' 100" transform="rotate(-90 12 12)"/>':'')+'</svg><div class="goal-preview-text"><span>'+escapeHtml(g.name)+'</span><strong>'+label+'%</strong></div></div>';
+  }).join('');
+ }
  function renderGoals(){
   const goals=financialGoals(),list=$('goalList'),select=$('goalSelect'),previous=select.value;list.replaceChildren();
   select.replaceChildren();for(const g of goals)select.add(new Option(g.name,g.id));if(goals.some(g=>g.id===previous))select.value=previous;
   $('goalCount').textContent=goals.length+' '+(goals.length===1?'goal':'goals')+' · '+goals.filter(g=>g.saved>=g.target).length+' complete';
+  $('goalPreview').innerHTML=goalPreviewMarkup(goals);
   updateGoalControls();
   if(!goals.length){const empty=document.createElement('p');empty.className='health-note';empty.textContent='No goals yet. Add a goal to track your progress.';list.append(empty);return}
   for(const g of goals){
