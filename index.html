@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b13">
-<title>UAF 1.1.68 — Pill Navigation Test</title>
+<title>UAF 1.1.68 — Pill Navigation Fade Test</title>
 <style>
 :root{--bg:#080b13;--panel:#111116;--panel2:#15151b;--blue:#3982f4;--blue2:#2e75e8;--text:#f7f7fa;--muted:#a1a1aa;--line:#24242b;--green:#13b887;--orange:#f0a000;--pink:#e44496;--red:#f06b70}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
@@ -1016,6 +1016,24 @@ html.light-theme body > .bottom-nav{background:#f7f9fc;background:rgba(250,251,2
 html.light-theme body > .bottom-nav .nav-item.active{background:rgba(65,107,165,.12)}
 @media(min-width:700px){body > .bottom-nav{bottom:calc(40px + env(safe-area-inset-bottom))}}
 @media(max-width:340px){body > .bottom-nav{width:calc(100% - 16px);column-gap:1px;padding:4px}body > .bottom-nav .nav-item{font-size:9px}}
+/* Unofficial fade test: fixed, non-interactive gradient behind the existing pill. */
+body::after{
+  content:"";
+  position:fixed;
+  z-index:3;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:0;
+  width:min(100%,480px);
+  height:calc(124px + env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom,rgba(11,13,17,0) 0, #0b0d11 40px, #0b0d11 100%);
+  pointer-events:none;
+}
+html.light-theme body::after{
+  background:linear-gradient(to bottom,rgba(245,246,248,0) 0, #f5f6f8 40px, #f5f6f8 100%);
+}
+body.uaf-startup-active:not(.uaf-startup-revealing)::after{visibility:hidden}
+@media(min-width:700px){body::after{bottom:28px;border-radius:0 0 34px 34px}}
 </style>
 <script>
 /* iOS Home Screen fallback; presentation only. */
